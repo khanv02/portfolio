@@ -1,0 +1,343 @@
+---
+import { DESKTOP_SPACES, OS_THEMES } from '../../config/os';
+import { ownerInfo } from '../../data/owner';
+import CommandPalette from './CommandPalette.astro';
+
+interface Props {
+  breadcrumb?: string;
+  breadcrumbMode?: 'projects';
+}
+
+const { breadcrumb, breadcrumbMode } = Astro.props;
+---
+
+<header class="os-vt-topbar sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-sm">
+  <div class="mx-auto flex h-[50px] max-w-[1440px] items-stretch justify-between">
+    <div class="flex items-stretch">
+      <a
+        href="/"
+        class="font-display flex items-center border-r border-[var(--border)] px-4 sm:px-6 text-2xl tracking-wide text-[var(--cream)] hover:bg-[var(--amber)]/10 hover:text-[var(--amber)] transition-colors"
+        aria-label="Back to desktop"
+      >
+        {ownerInfo.monogram}
+      </a>
+
+      <nav class="relative flex items-center gap-1 sm:gap-2 px-3 sm:px-5 text-sm" aria-label="System menu">
+        <!-- FILE MENU -->
+        <div class="relative" data-menu-group>
+          <button
+            type="button"
+            data-menu-trigger="file"
+            aria-expanded="false"
+            class="cursor-pointer px-2.5 py-1.5 text-[var(--amber)] hover:bg-[var(--amber)]/10 hover:text-[var(--cream)] transition-colors"
+          >
+            File
+          </button>
+          <div
+            data-menu-panel="file"
+            role="menu"
+            class="hidden absolute left-0 top-full mt-1 w-72 border border-[var(--border)] bg-[var(--bg)] py-1.5 shadow-2xl z-50"
+          >
+            {
+              DESKTOP_SPACES.map((space) =>
+                space.href ? (
+                  <a
+                    href={space.href}
+                    role="menuitem"
+                    class="flex items-center justify-between px-3 py-1.5 hover:bg-[var(--amber)]/12 hover:text-[var(--cream)]"
+                  >
+                    <span>
+                      <span class="text-[var(--rust)] mr-2">{space.num}</span>
+                      {space.file} — {space.menuDesc}
+                    </span>
+                    <kbd class="text-[11px] text-[var(--muted)]">{space.kbd}</kbd>
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    role="menuitem"
+                    data-open-contact
+                    data-close-menus
+                    class="flex w-full cursor-pointer items-center justify-between px-3 py-1.5 text-left hover:bg-[var(--amber)]/12 hover:text-[var(--cream)]"
+                  >
+                    <span>
+                      <span class="text-[var(--rust)] mr-2">{space.num}</span>
+                      {space.file} — {space.menuDesc}
+                    </span>
+                    <kbd class="text-[11px] text-[var(--muted)]">{space.kbd}</kbd>
+                  </button>
+                )
+              )
+            }
+            <div class="my-1.5 border-t border-[var(--border)]/60"></div>
+            <button
+              type="button"
+              role="menuitem"
+              data-menu-action="print"
+              data-close-menus
+              class="flex w-full cursor-pointer items-center justify-between px-3 py-1.5 text-left hover:bg-[var(--amber)]/12 hover:text-[var(--cream)]"
+            >
+              <span>Print résumé</span>
+              <kbd class="text-[11px] text-[var(--muted)]">⌘P</kbd>
+            </button>
+          </div>
+        </div>
+
+        <!-- EXTRAS MENU -->
+        <div class="relative" data-menu-group>
+          <button
+            type="button"
+            data-menu-trigger="extras"
+            aria-expanded="false"
+            class="cursor-pointer px-2.5 py-1.5 text-[var(--amber)] hover:bg-[var(--amber)]/10 hover:text-[var(--cream)] transition-colors"
+          >
+            Extras
+          </button>
+          <div
+            data-menu-panel="extras"
+            role="menu"
+            class="hidden absolute left-0 top-full mt-1 w-56 border border-[var(--border)] bg-[var(--bg)] py-1.5 shadow-2xl z-50"
+          >
+            <p class="px-3 py-1 text-[11px] uppercase tracking-widest text-[var(--muted)]">
+              Insert a cartridge
+            </p>
+            <a
+              href="/snake"
+              role="menuitem"
+              class="flex items-center justify-between px-3 py-1.5 hover:bg-[var(--amber)]/12 hover:text-[var(--cream)]"
+            >
+              <span>Snake</span>
+              <span class="text-[11px] text-[var(--rust)]">CRT</span>
+            </a>
+            <div class="my-1.5 border-t border-[var(--border)]/60"></div>
+            <button
+              type="button"
+              role="menuitem"
+              data-menu-action="surprise"
+              data-close-menus
+              class="flex w-full cursor-pointer items-center justify-between px-3 py-1.5 text-left hover:bg-[var(--amber)]/12 hover:text-[var(--cream)]"
+            >
+              <span>Surprise me</span>
+              <span class="text-[11px] text-[var(--muted)]">↗</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SYSTEM MENU -->
+        <div class="relative" data-menu-group>
+          <button
+            type="button"
+            data-menu-trigger="system"
+            aria-expanded="false"
+            class="cursor-pointer px-2.5 py-1.5 text-[var(--amber)] hover:bg-[var(--amber)]/10 hover:text-[var(--cream)] transition-colors"
+          >
+            System
+          </button>
+          <div
+            data-menu-panel="system"
+            role="menu"
+            class="hidden absolute left-0 top-full mt-1 w-60 border border-[var(--border)] bg-[var(--bg)] py-1.5 shadow-2xl z-50"
+          >
+            <button
+              type="button"
+              role="menuitem"
+              data-menu-action="fullscreen"
+              data-close-menus
+              class="flex w-full cursor-pointer items-center justify-between px-3 py-1.5 text-left hover:bg-[var(--amber)]/12 hover:text-[var(--cream)]"
+            >
+              <span>Full screen</span>
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              data-crt-toggle
+              data-close-menus
+              class="flex w-full cursor-pointer items-center justify-between px-3 py-1.5 text-left hover:bg-[var(--amber)]/12 hover:text-[var(--cream)]"
+            >
+              <span data-crt-label>Turn off the CRT</span>
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              data-sound-toggle
+              data-close-menus
+              class="flex w-full cursor-pointer items-center justify-between px-3 py-1.5 text-left hover:bg-[var(--amber)]/12 hover:text-[var(--cream)]"
+            >
+              <span data-sound-label>Mute sound</span>
+            </button>
+
+            <div class="my-1.5 border-t border-[var(--border)]/60"></div>
+
+            <!-- Theme Submenu -->
+            <div class="relative group/theme">
+              <button
+                type="button"
+                role="menuitem"
+                aria-expanded="false"
+                aria-haspopup="menu"
+                data-submenu-toggle
+                class="flex w-full cursor-pointer items-center justify-between px-3 py-1.5 text-left hover:bg-[var(--amber)]/12 hover:text-[var(--cream)]"
+              >
+                <span>Change theme</span>
+                <span class="text-[var(--muted)]">›</span>
+              </button>
+              <div
+                data-theme-submenu
+                role="menu"
+                aria-label="Themes"
+                class="hidden group-hover/theme:block sm:absolute left-full top-0 ml-0.5 w-48 border border-[var(--border)] bg-[var(--bg)] py-1.5 shadow-2xl"
+              >
+                {
+                  OS_THEMES.map((t, idx) => (
+                    <button
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked={idx === 0 ? 'true' : 'false'}
+                      data-set-theme={t.id}
+                      data-close-menus
+                      class="flex w-full cursor-pointer items-center justify-between px-3 py-1.5 text-left hover:bg-[var(--amber)]/12 hover:text-[var(--cream)]"
+                    >
+                      <span class="flex items-center gap-2">
+                        <span data-theme-dot={t.id} class="text-[10px]">
+                          {idx === 0 ? '●' : '○'}
+                        </span>
+                        <span>{t.label}</span>
+                      </span>
+                      <span class="flex gap-0.5">
+                        {t.swatches.map((hex) => (
+                          <span class="inline-block h-2.5 w-1.5" style={`background:${hex}`}></span>
+                        ))}
+                      </span>
+                    </button>
+                  ))
+                }
+              </div>
+            </div>
+
+            <div class="my-1.5 border-t border-[var(--border)]/60"></div>
+
+            <button
+              type="button"
+              role="menuitem"
+              data-open-palette
+              data-close-menus
+              class="flex w-full cursor-pointer items-center justify-between px-3 py-1.5 text-left hover:bg-[var(--amber)]/12 hover:text-[var(--cream)]"
+            >
+              <span>Command palette</span>
+              <kbd class="text-[11px] text-[var(--muted)]">⌘K</kbd>
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              data-menu-action="reboot"
+              data-close-menus
+              class="flex w-full cursor-pointer items-center justify-between px-3 py-1.5 text-left hover:bg-[var(--amber)]/12 hover:text-[var(--cream)]"
+            >
+              <span>Reboot OS</span>
+            </button>
+          </div>
+        </div>
+
+        <span class="px-2 py-1.5 text-[var(--muted)]">EN</span>
+      </nav>
+    </div>
+
+    <div class="flex items-stretch text-sm">
+      <button
+        type="button"
+        data-open-contact
+        aria-label="available — open contact.app"
+        class="flex cursor-pointer items-center gap-2 border-l border-[var(--border)] px-4 sm:px-5 text-[var(--amber)] hover:bg-[var(--amber)]/10 hover:text-[var(--cream)] transition-colors"
+      >
+        <span class="inline-block h-2 w-2 rounded-full bg-[var(--amber)] shadow-[0_0_8px_var(--amber)] animate-pulse"></span>
+        <span>{ownerInfo.status}</span>
+      </button>
+      <span
+        class="hidden sm:flex items-center border-l border-[var(--border)] px-4 sm:px-6 text-[var(--amber)]/85 tabular-nums"
+        data-os-clock
+      >
+        Mon 07 · 23:30
+      </span>
+    </div>
+  </div>
+
+  {
+    breadcrumb && (
+      <div class="border-t border-[var(--border)]/60 bg-[var(--bg-elevated)]/70">
+        <div class="mx-auto flex h-9 max-w-[1440px] items-center justify-between px-4 sm:px-8 text-[13px] text-[var(--muted)]">
+          <div class="flex min-w-0 items-center">
+            <span class="truncate">
+              ~/desktop /{' '}
+              {breadcrumbMode === 'projects' ? (
+                <a href="/projects" data-breadcrumb-root class="text-[var(--amber)] hover:text-[var(--cream)] transition-colors">
+                  {breadcrumb}
+                </a>
+              ) : (
+                <strong class="font-normal text-[var(--amber)]">{breadcrumb}</strong>
+              )}
+              <span data-breadcrumb-project class="hidden text-[var(--cream)]"></span>
+            </span>
+
+            {breadcrumbMode === 'projects' && (
+              <div
+                data-projects-switcher
+                role="group"
+                aria-label="Project view"
+                class="ml-3 flex shrink-0 items-center gap-1 border-l border-[var(--border)] pl-3"
+              >
+                <button
+                  type="button"
+                  data-projects-mode="sphere"
+                  data-active="true"
+                  aria-pressed="true"
+                  aria-label="Sphere view"
+                  title="Sphere"
+                  class="flex h-[22px] w-[22px] cursor-pointer items-center justify-center border border-transparent text-[var(--amber)] transition-colors hover:border-[var(--border)] hover:text-[var(--cream)] data-[active=true]:bg-[var(--amber)] data-[active=true]:text-[var(--bg)]"
+                >
+                  <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                    <circle cx="8" cy="8" r="5.5" />
+                    <ellipse cx="8" cy="8" rx="2.7" ry="5.5" />
+                    <path d="M2.5 8h11" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  data-projects-mode="index"
+                  data-active="false"
+                  aria-pressed="false"
+                  aria-label="Index view"
+                  title="Index"
+                  class="flex h-[22px] w-[22px] cursor-pointer items-center justify-center border border-transparent text-[var(--amber)] transition-colors hover:border-[var(--border)] hover:text-[var(--cream)] data-[active=true]:bg-[var(--amber)] data-[active=true]:text-[var(--bg)]"
+                >
+                  <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+                    <path d="M2.5 4h11M4.5 8h9M2.5 12h11" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  data-projects-mode="gallery"
+                  data-active="false"
+                  aria-pressed="false"
+                  aria-label="Gallery view"
+                  title="Gallery"
+                  class="flex h-[22px] w-[22px] cursor-pointer items-center justify-center border border-transparent text-[var(--amber)] transition-colors hover:border-[var(--border)] hover:text-[var(--cream)] data-[active=true]:bg-[var(--amber)] data-[active=true]:text-[var(--bg)]"
+                >
+                  <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                    <rect x="2.5" y="4.5" width="7" height="7" />
+                    <path d="M6.5 4.5V3h7v7H12" />
+                  </svg>
+                </button>
+              </div>
+            )}
+          </div>
+
+          <a href="/" data-breadcrumb-esc class="shrink-0 hover:text-[var(--cream)] transition-colors">
+            ESC — back to desktop
+          </a>
+        </div>
+      </div>
+    )
+  }
+</header>
+
+<CommandPalette />

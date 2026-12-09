@@ -1,0 +1,62 @@
+---
+import { ownerInfo } from '../../data/owner';
+---
+
+<dialog
+  data-contact-modal
+  class="m-auto w-[min(92vw,480px)] border border-[var(--amber)] bg-[var(--bg)] p-6 text-[var(--amber)] backdrop:bg-black/75"
+>
+  <div class="mb-4 flex items-center justify-between border-b border-[var(--border)] pb-3">
+    <span class="text-xs uppercase tracking-widest text-[var(--rust)]">04 / contact.app</span>
+    <button
+      type="button"
+      data-close-contact
+      class="os-pill cursor-pointer px-2 py-0.5 text-xs"
+    >
+      [ESC]
+    </button>
+  </div>
+  <h2 class="font-display mb-2 text-4xl text-[var(--cream)]">Let's build something</h2>
+  <p class="mb-5 text-sm leading-relaxed text-[var(--muted)]">
+    Reach out directly via email or inspect my code and profile links below.
+  </p>
+  <div class="space-y-2.5 text-sm">
+    <a
+      href={`mailto:${ownerInfo.email}`}
+      class="os-btn-primary block w-full px-4 py-2.5 text-center"
+    >
+      {ownerInfo.email}
+    </a>
+    <div class="grid grid-cols-2 gap-2.5">
+      <a
+        href={ownerInfo.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="os-pill px-3 py-2 text-center"
+      >
+        GitHub ↗
+      </a>
+      {
+        ownerInfo.linkedin ? (
+          <a
+            href={ownerInfo.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="os-pill px-3 py-2 text-center"
+          >
+            LinkedIn ↗
+          </a>
+        ) : (
+          <button
+            type="button"
+            data-menu-action="print"
+            data-close-contact
+            class="os-pill cursor-pointer px-3 py-2 text-center"
+          >
+            Print CV / PDF
+          </button>
+        )
+      }
+    </div>
+  </div>
+</dialog>

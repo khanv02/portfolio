@@ -1,0 +1,285 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ownerInfo, pageSeo } from '../data/owner';
+import { profileData } from '../data/profile';
+
+const commits = profileData.experienceCommits;
+---
+
+<BaseLayout
+  title={`Experience — ${ownerInfo.name}`}
+  description={pageSeo.experience.description}
+  breadcrumb="experience.log"
+>
+  <section class="flex h-[calc(100vh-84px)] min-h-[580px] flex-col overflow-hidden">
+    <h1 class="sr-only">Experience Timeline — {profileData.owner.name}</h1>
+    <!-- 1. Sticky Terminal Header (.pq-head) -->
+    <div class="flex shrink-0 items-stretch justify-between border-b border-[var(--amber)] bg-[var(--bg)]">
+      <div class="flex min-w-0 flex-1 items-center px-4 py-2 text-sm">
+        <code data-pq-cmd class="truncate text-[var(--amber)]">
+          <span class="mr-2 opacity-70">khang@hcm:~$</span>
+          <span data-pq-cmd-text>
+            git checkout {commits[0].hash} --detach &amp;&amp; git show {commits[0].hash}
+          </span>
+        </code>
+      </div>
+      <button
+        type="button"
+        data-menu-action="print"
+        class="shrink-0 cursor-pointer border-l border-[var(--amber)] bg-[var(--amber)] px-3.5 py-1.5 text-[12.5px] tracking-[0.06em] text-[var(--bg)] transition-all hover:shadow-[inset_0_0_0_3px_var(--bg)] active:translate-x-[2px] active:translate-y-[2px]"
+      >
+        ⎙ PDF
+      </button>
+    </div>
+
+    <!-- 2. Horizontal Commit Card Track (.pq-track) -->
+    <div data-pq-track class="os-cursor-grab relative flex-1 overflow-hidden select-none">
+      <!-- Dot-Matrix Particle Year Backdrop -->
+      <canvas
+        data-pq-year-canvas
+        width="520"
+        height="220"
+        aria-hidden="true"
+        class="pointer-events-none absolute right-4 top-1/2 w-[260px] -translate-y-1/2 opacity-50 sm:right-12 sm:w-[420px] lg:w-[520px]"
+      ></canvas>
+
+      <ol
+        data-pq-row
+        class="relative z-10 flex h-full items-center will-change-transform"
+      >
+        {
+          commits.map((c, idx) => (
+            <li
+              data-pq-card={idx}
+              data-hash={c.hash}
+              data-branch={c.branch}
+              data-tip={c.isTip ? 'true' : 'false'}
+              data-date={c.dateLabel}
+              class={`w-[min(86vw,580px)] shrink-0 cursor-pointer px-4 py-4 transition-opacity duration-300 sm:mr-20 ${
+                idx === 0 ? 'opacity-100' : 'opacity-25 hover:opacity-55'
+              }`}
+            >
+              <!-- Commit Meta Line -->
+              <div class="mb-2 flex items-center gap-2 truncate text-[12px]">
+                <span class="text-[var(--amber)]/75">{c.hash}</span>
+                {c.chip && (
+                  <span class="border border-[var(--amber)] px-1.5 py-0.5 text-[10px] uppercase leading-none text-[var(--amber)]">
+                    {c.chip}
+                  </span>
+                )}
+                <span class="truncate text-[var(--muted)]">{c.commitMsg}</span>
+              </div>
+
+              {c.chip === 'fork' && (
+                <svg
+                  width="124"
+                  height="26"
+                  viewBox="0 0 124 26"
+                  fill="none"
+                  class="mb-2 text-[var(--amber)]"
+                  aria-hidden="true"
+                >
+                  <path d="M 2 13 H 42 L 62 4 H 120" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3" />
+                  <path d="M 42 13 H 120" stroke="currentColor" stroke-width="2" />
+                  <path d="M 42 13 L 62 22 H 120" stroke="var(--rust)" stroke-width="2" />
+                  <rect x="37" y="8" width="10" height="10" transform="rotate(45 42 13)" fill="var(--bg)" stroke="var(--cream)" stroke-width="2" />
+                </svg>
+              )}
+
+              <!-- Title -->
+              <h2 class="font-display text-5xl leading-[0.95] text-[var(--cream)] sm:text-6xl">
+                {c.title}
+              </h2>
+
+              <!-- Role & Dates -->
+              <p class="mt-2 text-xs uppercase tracking-[0.08em] text-[var(--rust)]">
+                {c.role}
+              </p>
+
+              <!-- Description -->
+              <p class="mt-3 max-w-[480px] text-[15px] leading-relaxed text-[var(--amber)]/95">
+                {c.description}
+              </p>
+
+              <!-- Highlights List -->
+              <ul class="mt-3 max-w-[480px] border-t border-[var(--grid)] text-[13px] text-[var(--amber)]/85">
+                {c.highlights.map((item) => (
+                  <li class="border-b border-[var(--grid)] py-1.5">
+                    <span class="mr-1.5 text-[var(--rust)]">—</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              <!-- Footer: Tags, Stat & Action Link -->
+              <div class="mt-4 flex flex-wrap items-center justify-between gap-3 max-w-[480px]">
+                <div class="flex flex-wrap gap-1.5">
+                  {c.tags.map((tag) => (
+                    <span class="border border-[var(--amber)]/75 px-2.5 py-0.5 text-xs text-[var(--amber)]">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                {c.statValue && (
+                  <div class="flex items-center gap-1.5 text-[11px]">
+                    <b class="bg-[var(--amber)] px-1.5 py-0.5 font-normal text-[var(--bg)]">
+                      {c.statValue}
+                    </b>
+                    <span class="text-[var(--muted)]">{c.statLabel}</span>
+                  </div>
+                )}
+              </div>
+
+              {c.linkLabel && (
+                <div class="mt-4">
+                  {c.linkAction === 'contact' ? (
+                    <button
+                      type="button"
+                      data-open-contact
+                      class="os-btn-primary cursor-pointer px-4 py-1.5 text-[11.5px]"
+                    >
+                      {c.linkLabel} ↗
+                    </button>
+                  ) : (
+                    <a
+                      href={c.linkHref}
+                      target={c.linkHref?.startsWith('http') ? '_blank' : undefined}
+                      rel={c.linkHref?.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      data-project-link
+                      data-project-id={c.id}
+                      data-project-title={c.title}
+                      data-link-type="experience"
+                      class="os-pill inline-block px-3.5 py-1 text-[11.5px]"
+                    >
+                      {c.linkLabel} ↗
+                    </a>
+                  )}
+                </div>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <!-- 3. Bottom Git-Branch Timeline Graph (.pq-rail) -->
+    <div
+      data-pq-rail
+      class="relative mx-4 mb-3 h-[116px] shrink-0 border-t border-[var(--border)] pt-2 sm:mx-10"
+    >
+      <!-- Branch Labels -->
+      <div class="pointer-events-none absolute left-0 top-2 bottom-0 z-10 flex flex-col justify-between py-2 text-[10.5px] uppercase tracking-wider">
+        <span data-branch-label="feat/ai-cv" class="text-[var(--muted)] transition-colors">
+          feat/ai-cv
+        </span>
+        <span data-branch-label="main" class="text-[var(--cream)] transition-colors">
+          main
+        </span>
+        <span data-branch-label="feat/fullstack" class="text-[var(--muted)] transition-colors">
+          feat/fullstack
+        </span>
+      </div>
+
+      <!-- SVG Git Graph + Interactive Commit Nodes -->
+      <div class="relative ml-24 h-full sm:ml-32">
+        <svg
+          viewBox="0 0 1000 120"
+          preserveAspectRatio="none"
+          class="h-full w-full overflow-visible"
+          aria-hidden="true"
+        >
+          <!-- main spine -->
+          <path
+            data-branch-path="main"
+            d="M 80 60 H 950"
+            fill="none"
+            stroke="var(--amber)"
+            stroke-width="4"
+            stroke-linecap="square"
+          />
+          <!-- feat/ai-cv fork -->
+          <path
+            data-branch-path="feat/ai-cv"
+            d="M 400 60 L 435 28 H 585"
+            fill="none"
+            stroke="var(--amber)"
+            stroke-width="2"
+            stroke-linecap="square"
+          />
+          <circle cx="602" cy="28" r="2" fill="var(--amber)" />
+          <circle cx="614" cy="28" r="2" fill="var(--amber)" />
+
+          <!-- feat/fullstack fork -->
+          <path
+            data-branch-path="feat/fullstack"
+            d="M 400 60 L 435 92 H 745"
+            fill="none"
+            stroke="var(--amber)"
+            stroke-width="2"
+            stroke-linecap="square"
+          />
+          <circle cx="762" cy="92" r="2" fill="var(--amber)" />
+          <circle cx="774" cy="92" r="2" fill="var(--amber)" />
+        </svg>
+
+        <!-- Blinking Cream Active Marker -->
+        <div
+          data-pq-headmark
+          aria-hidden="true"
+          class="os-blink pointer-events-none absolute h-[22px] w-[22px] -translate-x-1/2 -translate-y-1/2 border-2 border-[var(--cream)]"
+          style={`left: ${commits[0].nodeX}%; top: ${(commits[0].nodeY / 120) * 100}%;`}
+        ></div>
+
+        <!-- Commit Node Buttons -->
+        {
+          commits.map((c, idx) => (
+            <button
+              type="button"
+              data-pq-node={idx}
+              data-node-x={c.nodeX}
+              data-node-y={(c.nodeY / 120) * 100}
+              aria-label={`${c.dateLabel} — ${c.title} (${c.branch})`}
+              title={`${c.dateLabel} · ${c.title}`}
+              class={`group absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 cursor-pointer border-2 transition-transform hover:scale-125 ${
+                c.isDiamond ? 'rotate-45' : ''
+              } ${
+                c.isFuture
+                  ? 'bg-[var(--bg)] border-[var(--amber)]'
+                  : 'bg-[var(--amber)] border-[var(--amber)]'
+              } ${idx === 0 ? 'border-[var(--cream)]' : ''}`}
+              style={`left: ${c.nodeX}%; top: ${(c.nodeY / 120) * 100}%;`}
+            >
+              <span class="pointer-events-none absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap bg-[var(--bg)] px-1 text-[10px] text-[var(--cream)] opacity-0 transition-opacity group-hover:opacity-100">
+                {c.dateLabel} · {c.title}
+              </span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  @keyframes pq-pop {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .pq-swap {
+    animation: pq-pop 0.18s steps(3, end);
+  }
+</style>
+
+<script>
+  if (!document.documentElement.classList.contains('is-mobile-gate')) {
+    import('../scripts/experience-timeline').then((m) => m.initExperienceTimeline());
+  }
+</script>

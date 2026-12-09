@@ -1,0 +1,376 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { featuredProjects } from '../data/experience';
+import { ownerInfo, pageSeo } from '../data/owner';
+
+const initialTitle = featuredProjects[0]?.title || '';
+const projectAccents = ['#f5a638', '#f43f5e', '#2dd4bf'];
+---
+
+<BaseLayout
+  title={`Projects — ${ownerInfo.name}`}
+  description={pageSeo.projects.description}
+  breadcrumb="projects.vol"
+  breadcrumbMode="projects"
+>
+  <section
+    id="projects-stage"
+    class="relative h-[calc(100vh-86px)] min-h-[540px] w-full overflow-hidden select-none"
+    aria-label="The project room"
+  >
+    <h1 class="sr-only">Projects — {ownerInfo.name}</h1>
+    <!-- Full-Bleed Three.js Stage (Sphere / Index Backdrop / Gallery Diagonal) -->
+    <canvas id="projects-stage-canvas" class="block h-full w-full"></canvas>
+
+    <!-- Sphere View: Projected 3D Labels Layer -->
+    <div
+      data-sphere-labels
+      class="pointer-events-none absolute inset-0 z-10 overflow-hidden"
+    ></div>
+
+    <!-- Index View: Clean 3-Project List -->
+    <div
+      data-index-wheel
+      class="hidden absolute inset-0 z-20 flex items-center overflow-hidden"
+      aria-label="The project index"
+    >
+      <ul
+        data-index-track
+        class="flex w-fit max-w-[92vw] flex-col gap-7 px-6 sm:px-14"
+      >
+        {
+          featuredProjects.map((project, idx) => (
+            <li data-project-idx={idx}>
+              <button
+                type="button"
+                data-index-row={idx}
+                data-project-idx={idx}
+                data-active={idx === 0 ? 'true' : 'false'}
+                class="group flex cursor-pointer items-center gap-4 text-left transition-all duration-150 focus:outline-none"
+              >
+                <span
+                  class="h-2.5 w-2.5 shrink-0 rounded-full opacity-75 transition-transform group-hover:scale-125 group-data-[active=true]:scale-125 group-data-[active=true]:opacity-100"
+                  style={`background:${projectAccents[idx % projectAccents.length]}`}
+                  aria-hidden="true"
+                ></span>
+                <span class="w-10 shrink-0 text-xs tracking-wider text-[var(--rust)] tabular-nums">
+                  {project.index}
+                </span>
+                <div class="flex flex-col gap-1">
+                  <span class="font-display text-4xl leading-none text-[var(--amber)]/65 transition-colors group-hover:text-[var(--amber)] group-data-[active=true]:text-[var(--cream)] sm:text-6xl lg:text-[4.5rem]">
+                    {project.title}
+                  </span>
+                  <span class="text-[11px] uppercase tracking-[0.18em] text-[var(--muted)] transition-colors group-data-[active=true]:text-[var(--amber)]">
+                    ⎇ {project.branch} · {project.year}
+                  </span>
+                </div>
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- Gallery View: Bottom-Left Counter & Title -->
+    <div
+      data-gallery-caption
+      class="hidden pointer-events-none absolute bottom-8 left-6 z-20 max-w-[min(88vw,820px)] sm:bottom-12 sm:left-12"
+    >
+      <p data-gallery-counter class="mb-1 text-xs tracking-[0.2em] text-[var(--rust)]">
+        01 / {String(featuredProjects.length).padStart(2, '0')}
+      </p>
+      <button
+        type="button"
+        data-gallery-open
+        class="pointer-events-auto cursor-pointer text-left font-display text-5xl leading-none text-[var(--cream)] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] transition-colors hover:text-[var(--amber)] sm:text-7xl"
+      >
+        {initialTitle}
+      </button>
+    </div>
+
+    <!-- Floating SVG Trigger: View All 3 Projects Grid -->
+    <button
+      type="button"
+      data-overview-toggle
+      aria-expanded="false"
+      aria-controls="projects-overview"
+      aria-label="Show all 3 projects overview"
+      class="group absolute bottom-7 right-6 z-20 flex cursor-pointer flex-col items-center gap-1.5 border border-[var(--amber)]/75 bg-[var(--bg-elevated)]/92 px-3 py-2.5 text-[var(--amber)] shadow-[0_0_20px_color-mix(in_srgb,var(--amber)_28%,transparent)] backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--cream)] hover:text-[var(--cream)] hover:shadow-[0_0_26px_color-mix(in_srgb,var(--amber)_48%,transparent)] focus:outline-none sm:bottom-10 sm:right-12"
+    >
+      <svg
+        viewBox="0 0 96 54"
+        fill="none"
+        class="h-11 w-[78px]"
+        aria-hidden="true"
+      >
+        <!-- Outer CRT brackets & baseline rail -->
+        <path
+          d="M2 10V3H10M86 3H94V10M2 44V51H10M86 51H94V44"
+          stroke="var(--amber)"
+          stroke-opacity="0.7"
+          stroke-width="1.4"
+        />
+        <path d="M12 49H84" stroke="var(--rust)" stroke-opacity="0.7" stroke-width="1.2" />
+
+        <!-- Card 01: ERP (window + bars) -->
+        <rect x="6" y="10" width="26" height="34" fill="var(--bg)" stroke="var(--amber)" stroke-width="1.5" />
+        <rect x="6" y="10" width="26" height="6" fill="var(--rust)" fill-opacity="0.55" />
+        <circle cx="9.5" cy="13" r="1.1" fill="var(--cream)" />
+        <rect x="10" y="21" width="18" height="3" fill="var(--cream)" fill-opacity="0.85" />
+        <rect x="10" y="27" width="11" height="3" fill="var(--amber)" fill-opacity="0.8" />
+        <rect x="10" y="33" width="15" height="6" stroke="var(--rust)" stroke-width="1.2" />
+
+        <!-- Card 02: DrowsyAlert (eye / waveform) -->
+        <rect x="35" y="10" width="26" height="34" fill="var(--bg)" stroke="var(--cream)" stroke-width="1.6" />
+        <rect x="35" y="10" width="26" height="6" fill="var(--amber)" fill-opacity="0.5" />
+        <circle cx="38.5" cy="13" r="1.1" fill="var(--rust)" />
+        <path d="M40 27Q48 20 56 27Q48 34 40 27Z" stroke="var(--cream)" stroke-width="1.4" />
+        <circle cx="48" cy="27" r="2" fill="var(--amber)" />
+        <path d="M40 37H56" stroke="var(--amber)" stroke-opacity="0.75" stroke-width="1.4" />
+
+        <!-- Card 03: BreakBuddy (20-20-20 timer ring) -->
+        <rect x="64" y="10" width="26" height="34" fill="var(--bg)" stroke="var(--amber)" stroke-width="1.5" />
+        <rect x="64" y="10" width="26" height="6" fill="var(--cream)" fill-opacity="0.32" />
+        <circle cx="67.5" cy="13" r="1.1" fill="var(--amber)" />
+        <circle cx="77" cy="29" r="7" stroke="var(--cream)" stroke-width="1.4" />
+        <path d="M77 25V29L80 31" stroke="var(--amber)" stroke-width="1.5" stroke-linecap="square" />
+      </svg>
+      <span class="text-[10px] uppercase tracking-[0.2em]">
+        ALL {String(featuredProjects.length).padStart(2, '0')} · GRID
+      </span>
+    </button>
+
+    <!-- All-3-Projects Overview Overlay -->
+    <section
+      id="projects-overview"
+      data-projects-overview
+      role="region"
+      aria-label="All projects overview"
+      class="hidden fixed inset-x-0 top-[86px] bottom-0 z-[25] overflow-y-auto bg-[var(--bg)]/97 backdrop-blur-sm"
+    >
+      <div class="mx-auto flex min-h-full max-w-[1440px] flex-col justify-between px-6 py-8 sm:px-12 sm:py-10">
+        <header class="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border)] pb-5">
+          <div>
+            <p class="text-xs uppercase tracking-[0.22em] text-[var(--rust)]">
+              PROJECTS.VOL // ALL {String(featuredProjects.length).padStart(2, '0')} VOLUMES
+            </p>
+            <h2 class="font-display mt-1 text-3xl leading-none text-[var(--cream)] sm:text-5xl">
+              All Projects
+            </h2>
+          </div>
+          <button
+            type="button"
+            data-overview-close
+            class="os-pill cursor-pointer px-3.5 py-1.5 text-xs"
+          >
+            ← Back to 3D
+          </button>
+        </header>
+
+        <div class="mt-6 grid flex-1 gap-6 lg:grid-cols-3">
+          {
+            featuredProjects.map((project, idx) => (
+              <article
+                data-overview-card
+                class="group flex flex-col justify-between border border-[var(--border)] bg-[var(--bg-elevated)]/55 transition-colors hover:border-[var(--amber)]"
+              >
+                <button
+                  type="button"
+                  data-overview-open={idx}
+                  class="flex flex-1 cursor-pointer flex-col p-5 text-left focus:outline-none"
+                >
+                  <div class="flex w-full items-center justify-between gap-2 text-[11px] uppercase tracking-[0.16em]">
+                    <span class="truncate">
+                      <span class="text-[var(--rust)]">{project.index}</span>
+                      <span class="text-[var(--muted)]"> · </span>
+                      <span class="text-[var(--amber)]">⎇ {project.branch}</span>
+                    </span>
+                    <span class="shrink-0 text-[var(--muted)] tabular-nums">{project.year}</span>
+                  </div>
+
+                  {project.image && (
+                    <div class="mt-3 w-full border border-[var(--border)]/70 bg-[var(--bg)] p-2">
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        class="block aspect-[8/5] w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                      />
+                    </div>
+                  )}
+
+                  <h2 class="font-display mt-4 text-3xl leading-tight text-[var(--cream)] transition-colors group-hover:text-[var(--amber)]">
+                    {project.title}
+                  </h2>
+                  <p class="mt-1 text-xs uppercase tracking-[0.14em] text-[var(--rust)]">
+                    {project.role}
+                  </p>
+                  <p class="mt-3 line-clamp-3 text-xs leading-relaxed text-[var(--amber)]/90">
+                    {project.summary}
+                  </p>
+
+                  <div class="mt-4 flex flex-wrap gap-1.5">
+                    {project.stack.slice(0, 5).map((tech) => (
+                      <span class="os-pill px-2 py-0.5 text-[11px]">{tech}</span>
+                    ))}
+                    {project.stack.length > 5 && (
+                      <span class="os-pill px-2 py-0.5 text-[11px] text-[var(--muted)]">
+                        +{project.stack.length - 5}
+                      </span>
+                    )}
+                  </div>
+                </button>
+
+                <footer class="flex items-center justify-between border-t border-[var(--border)]/70 px-5 py-3 text-xs">
+                  <button
+                    type="button"
+                    data-overview-open={idx}
+                    class="cursor-pointer text-[var(--amber)] transition-colors hover:text-[var(--cream)]"
+                  >
+                    Inspect volume →
+                  </button>
+                  <a
+                    href={project.repoUrl || project.liveUrl || '#'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-project-link
+                    data-project-id={project.id}
+                    data-project-title={project.title}
+                    data-link-type="github"
+                    class="text-[var(--muted)] transition-colors hover:text-[var(--cream)]"
+                  >
+                    GitHub ↗
+                  </a>
+                </footer>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Bleed Project Detail Overlay -->
+    <article
+      data-project-detail
+      role="region"
+      aria-label="Project details"
+      class="hidden fixed inset-x-0 top-[86px] bottom-0 z-30 overflow-y-auto bg-[var(--bg)]"
+    >
+      <div class="mx-auto max-w-[1440px]">
+        <!-- Hero Cover & Title (populated dynamically by projects-view.ts) -->
+        <header class="relative flex min-h-[420px] flex-col justify-end border-b border-[var(--border)] bg-[var(--bg-elevated)]/40 px-6 py-12 sm:min-h-[500px] sm:px-14 sm:py-16">
+          <img
+            data-detail-img
+            src=""
+            alt=""
+            class="hidden pointer-events-none absolute inset-0 h-full w-full object-contain p-6 opacity-30 sm:p-12"
+          />
+          <div
+            class="pointer-events-none absolute inset-0"
+            style="background: linear-gradient(to top, var(--bg) 12%, rgba(22,18,13,0.45) 65%, rgba(22,18,13,0.75) 100%);"
+          ></div>
+          <div class="relative z-10 max-w-4xl">
+            <span data-detail-index class="text-xs uppercase tracking-[0.22em] text-[var(--rust)]"></span>
+            <h2
+              data-detail-title
+              class="font-display mt-2 text-5xl leading-none text-[var(--cream)] sm:text-7xl lg:text-8xl"
+            ></h2>
+            <p
+              data-detail-summary
+              class="mt-4 max-w-2xl text-base leading-relaxed text-[var(--amber)] sm:text-lg"
+            ></p>
+          </div>
+        </header>
+
+        <!-- Artwork Showcase + Structured Spec Table -->
+        <section class="grid gap-10 border-b border-[var(--border)] px-6 py-12 sm:px-14 sm:py-16 lg:grid-cols-12">
+          <div class="border border-[var(--border)] bg-[var(--bg-elevated)]/50 p-3 lg:col-span-7">
+            <img
+              data-detail-showcase
+              src=""
+              alt=""
+              class="hidden aspect-[8/5] w-full bg-[var(--bg)] object-contain"
+            />
+          </div>
+
+          <dl class="flex flex-col justify-between gap-4 border-t border-[var(--border)] pt-6 text-sm lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+            <div class="space-y-4">
+              <div class="border-b border-[var(--border)]/60 pb-3">
+                <dt class="text-[11px] uppercase tracking-[0.18em] text-[var(--muted)]">Role</dt>
+                <dd data-detail-role class="mt-1 text-[var(--cream)]"></dd>
+              </div>
+              <div class="border-b border-[var(--border)]/60 pb-3">
+                <dt class="text-[11px] uppercase tracking-[0.18em] text-[var(--muted)]">Year / Commit</dt>
+                <dd data-detail-year class="mt-1 text-[var(--amber)]"></dd>
+              </div>
+              <div class="border-b border-[var(--border)]/60 pb-3">
+                <dt class="text-[11px] uppercase tracking-[0.18em] text-[var(--muted)]">Branch</dt>
+                <dd data-detail-branch class="mt-1 text-[var(--rust)]"></dd>
+              </div>
+              <div>
+                <dt class="text-[11px] uppercase tracking-[0.18em] text-[var(--muted)]">Stack</dt>
+                <dd data-detail-stack class="mt-2 flex flex-wrap gap-1.5"></dd>
+              </div>
+            </div>
+
+            <div class="pt-4">
+              <a
+                data-detail-link
+                data-project-link
+                data-project-id=""
+                data-project-title=""
+                data-link-type="github"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="os-btn-primary inline-block px-5 py-2.5 text-sm"
+              >
+                Open on GitHub ↗
+              </a>
+            </div>
+          </dl>
+        </section>
+
+        <!-- Up Next Footer -->
+        <footer class="px-6 py-12 sm:px-14 sm:py-16">
+          <div class="mb-6 flex items-center justify-between">
+            <span class="text-xs uppercase tracking-[0.2em] text-[var(--muted)]">
+              Up next / <strong data-detail-next-num class="font-normal text-[var(--rust)]">02</strong>
+            </span>
+            <button
+              type="button"
+              data-detail-close
+              class="os-pill cursor-pointer px-3 py-1 text-xs"
+            >
+              ← Back to <span data-detail-mode-label>sphere</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            data-detail-next
+            class="group flex w-full cursor-pointer flex-col justify-between gap-6 border border-[var(--border)] bg-[var(--bg-elevated)]/45 p-6 text-left transition-colors hover:border-[var(--amber)] sm:flex-row sm:items-center sm:p-8"
+          >
+            <div>
+              <span data-detail-next-meta class="text-xs uppercase tracking-widest text-[var(--rust)]"></span>
+              <div
+                data-detail-next-title
+                class="font-display mt-2 text-4xl text-[var(--cream)] transition-colors group-hover:text-[var(--amber)] sm:text-6xl"
+              ></div>
+            </div>
+            <span class="shrink-0 text-sm text-[var(--amber)] group-hover:text-[var(--cream)]">
+              Open next volume →
+            </span>
+          </button>
+        </footer>
+      </div>
+    </article>
+  </section>
+
+  <script type="application/json" id="projects-data" set:html={JSON.stringify(featuredProjects)} />
+</BaseLayout>
+
+<script>
+  if (!document.documentElement.classList.contains('is-mobile-gate')) {
+    import('../scripts/projects-view').then((m) => m.initProjectsView());
+  }
+</script>

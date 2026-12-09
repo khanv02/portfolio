@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" fill="none">
+  <!-- Background & Subtle Editorial Frame (Deep Pine/Teal & Calm Mint Theme) -->
+  <rect width="640" height="400" fill="#0c1714" />
+  <rect x="18" y="18" width="604" height="364" stroke="#2dd4bf" stroke-opacity="0.28" stroke-width="1" />
+
+  <!-- Corner '+' Registration Marks -->
+  <g stroke="#2dd4bf" stroke-width="1.5">
+    <path d="M18 12v12M12 18h12M622 12v12M616 18h12M18 376v12M12 382h12M622 376v12M616 382h12" />
+  </g>
+
+  <!-- Orthogonal Bus Connecting Tray Window to 20s/20ft & Local SQLite Cards -->
+  <g stroke="#2dd4bf" stroke-width="2" stroke-linecap="square">
+    <path d="M340 128 H376" />
+    <path d="M340 290 H376" />
+    <path d="M358 128 V290" />
+  </g>
+  <g fill="#dcfce7">
+    <circle cx="340" cy="128" r="3.5" />
+    <circle cx="376" cy="128" r="3.5" />
+    <circle cx="340" cy="290" r="3.5" />
+    <circle cx="376" cy="290" r="3.5" />
+  </g>
+
+  <!-- LEFT PANEL: Quiet Desktop Tray Mini Window + 20:00 Countdown Dial -->
+  <g transform="translate(48, 46)">
+    <rect width="292" height="308" fill="#132620" stroke="#2dd4bf" stroke-width="2" />
+    <rect width="292" height="18" fill="#2dd4bf" fill-opacity="0.18" />
+    <circle cx="13" cy="9" r="2.5" fill="#fb923c" />
+    <circle cx="22" cy="9" r="2.5" fill="#2dd4bf" />
+    <!-- Quiet Tray Active Dot -->
+    <circle cx="277" cy="9" r="3" fill="#4ade80" />
+
+    <!-- Top Menu Bar Tray Badge Mock -->
+    <rect x="18" y="30" width="94" height="16" fill="#0a1411" stroke="#2dd4bf" stroke-opacity="0.5" stroke-width="1" />
+    <circle cx="28" cy="38" r="3" fill="#4ade80" />
+    <rect x="37" y="36" width="38" height="4" fill="#dcfce7" fill-opacity="0.9" />
+    <rect x="82" y="36" width="22" height="4" fill="#fb923c" />
+
+    <rect x="214" y="30" width="60" height="16" fill="#2dd4bf" fill-opacity="0.16" stroke="#2dd4bf" stroke-opacity="0.55" stroke-width="1" />
+    <text x="244" y="42" text-anchor="middle" fill="#dcfce7" font-family="ui-monospace, monospace" font-size="9" font-weight="700" letter-spacing="0.08em">20-20-20</text>
+
+    <!-- Main Circular 20:00 Countdown Dial -->
+    <g transform="translate(146, 154)">
+      <circle r="84" fill="#0a1411" stroke="#2dd4bf" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="4 5" />
+      <circle r="72" stroke="#2dd4bf" stroke-opacity="0.18" stroke-width="8" />
+      <!-- Active 75% Countdown Arc -->
+      <circle
+        r="72"
+        stroke="#2dd4bf"
+        stroke-width="8"
+        stroke-linecap="square"
+        stroke-dasharray="339 114"
+        transform="rotate(-90)"
+      />
+      <!-- Warm Coral Sub-Arc -->
+      <circle
+        r="72"
+        stroke="#fb923c"
+        stroke-width="8"
+        stroke-dasharray="48 405"
+        transform="rotate(-90)"
+      />
+      <!-- Moving Dial Head -->
+      <rect x="-76" y="-4" width="8" height="8" fill="#dcfce7" />
+
+      <!-- 20:00 Digital Readout -->
+      <text x="0" y="6" text-anchor="middle" fill="#dcfce7" font-family="ui-monospace, monospace" font-size="34" font-weight="700" letter-spacing="0.04em">20:00</text>
+      <rect x="-34" y="20" width="68" height="4" fill="#2dd4bf" fill-opacity="0.38" />
+      <rect x="-34" y="20" width="44" height="4" fill="#4ade80" />
+      <text x="0" y="38" text-anchor="middle" fill="#2dd4bf" font-family="ui-monospace, monospace" font-size="9" letter-spacing="0.14em">FOCUS CYCLE</text>
+    </g>
+
+    <!-- Bottom Tray Controls -->
+    <g transform="translate(24, 256)">
+      <rect width="114" height="32" fill="#0a1411" stroke="#2dd4bf" stroke-width="1.5" />
+      <rect x="18" y="10" width="3" height="12" fill="#dcfce7" />
+      <rect x="24" y="10" width="3" height="12" fill="#dcfce7" />
+      <rect x="38" y="14" width="54" height="4" fill="#2dd4bf" fill-opacity="0.9" />
+
+      <rect x="130" width="114" height="32" fill="#fb923c" fill-opacity="0.2" stroke="#fb923c" stroke-width="1.5" />
+      <path d="M148 10 L157 16 L148 22 Z" fill="#dcfce7" />
+      <rect x="159" y="10" width="3" height="12" fill="#dcfce7" />
+      <rect x="172" y="14" width="52" height="4" fill="#dcfce7" fill-opacity="0.92" />
+    </g>
+  </g>
+
+  <!-- RIGHT TOP PANEL: 20s Eye Rest & 20ft Far Focus Horizon -->
+  <g transform="translate(376, 46)">
+    <rect width="216" height="164" fill="#132620" stroke="#2dd4bf" stroke-width="2" />
+    <rect width="216" height="16" fill="#2dd4bf" fill-opacity="0.18" />
+    <circle cx="12" cy="8" r="2.2" fill="#4ade80" />
+    <text x="204" y="11" text-anchor="end" fill="#dcfce7" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" letter-spacing="0.1em">20s · 20ft</text>
+
+    <!-- Inner Calm Horizon Box -->
+    <rect x="14" y="28" width="188" height="122" fill="#0a1411" stroke="#2dd4bf" stroke-opacity="0.32" stroke-width="1" />
+
+    <!-- Far Distance Horizon Silhouettes (20ft away) -->
+    <path d="M22 106 L58 76 L86 96 L124 64 L162 94 L194 106 Z" fill="#132620" stroke="#2dd4bf" stroke-opacity="0.48" stroke-width="1.5" />
+    <line x1="22" y1="106" x2="194" y2="106" stroke="#2dd4bf" stroke-opacity="0.52" stroke-width="1.5" />
+
+    <!-- Distance Sightline Arcs -->
+    <path d="M108 58 Q148 58 172 78" stroke="#fb923c" stroke-width="1.5" stroke-dasharray="4 3" />
+    <circle cx="172" cy="78" r="3" fill="#fb923c" />
+
+    <!-- Twin Resting Eyes Icon Looking Far -->
+    <g transform="translate(64, 52)">
+      <!-- Left Calm Eye -->
+      <path d="M-24 0 Q-12 -10 0 0 Q-12 10 -24 0 Z" fill="#132620" stroke="#dcfce7" stroke-width="1.75" />
+      <circle cx="-11" cy="0" r="3.5" fill="#4ade80" />
+      <!-- Right Calm Eye -->
+      <path d="M12 0 Q24 -10 36 0 Q24 10 12 0 Z" fill="#132620" stroke="#dcfce7" stroke-width="1.75" />
+      <circle cx="25" cy="0" r="3.5" fill="#4ade80" />
+    </g>
+
+    <!-- Bottom 20s Rest Progress Strip -->
+    <rect x="26" y="122" width="164" height="14" fill="#132620" stroke="#2dd4bf" stroke-opacity="0.55" stroke-width="1" />
+    <rect x="29" y="125" width="108" height="8" fill="#4ade80" />
+    <text x="166" y="132" text-anchor="middle" fill="#dcfce7" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">20s</text>
+  </g>
+
+  <!-- RIGHT BOTTOM PANEL: Local-First Streak & Bundled SQLite -->
+  <g transform="translate(376, 228)">
+    <rect width="216" height="126" fill="#132620" stroke="#2dd4bf" stroke-width="2" />
+    <rect width="216" height="16" fill="#2dd4bf" fill-opacity="0.18" />
+    <text x="12" y="11" fill="#2dd4bf" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" letter-spacing="0.1em">LOCAL SQLITE</text>
+
+    <!-- Bundled SQLite Cylinder Icon -->
+    <g transform="translate(174, 34)">
+      <ellipse cx="14" cy="6" rx="14" ry="5" fill="#0a1411" stroke="#2dd4bf" stroke-width="1.5" />
+      <path d="M0 6 V28 C0 31 6 33 14 33 C22 33 28 31 28 28 V6" fill="#0a1411" stroke="#2dd4bf" stroke-width="1.5" />
+      <path d="M0 16 C0 19 6 21 14 21 C22 21 28 19 28 16" stroke="#4ade80" stroke-width="1.5" />
+      <ellipse cx="14" cy="6" rx="8" ry="2.2" fill="#2dd4bf" fill-opacity="0.45" />
+    </g>
+
+    <!-- Break Streak Blocks (Completed / Active / Pending) -->
+    <g transform="translate(16, 36)">
+      <rect x="0" y="0" width="16" height="18" fill="#2dd4bf" />
+      <rect x="21" y="0" width="16" height="18" fill="#2dd4bf" />
+      <rect x="42" y="0" width="16" height="18" fill="#4ade80" />
+      <rect x="63" y="0" width="16" height="18" fill="#4ade80" />
+      <rect x="84" y="0" width="16" height="18" fill="#dcfce7" />
+      <rect x="105" y="0" width="16" height="18" fill="#fb923c" />
+      <rect x="126" y="0" width="16" height="18" fill="#0a1411" stroke="#2dd4bf" stroke-opacity="0.4" stroke-width="1.5" />
+    </g>
+
+    <!-- Minimalist History Rows -->
+    <g transform="translate(16, 72)">
+      <rect width="184" height="10" fill="#0a1411" stroke="#2dd4bf" stroke-opacity="0.3" stroke-width="1" />
+      <rect x="4" y="3" width="84" height="4" fill="#dcfce7" fill-opacity="0.9" />
+      <rect x="148" y="3" width="30" height="4" fill="#4ade80" />
+
+      <rect y="16" width="184" height="10" fill="#0a1411" stroke="#2dd4bf" stroke-opacity="0.3" stroke-width="1" />
+      <rect x="4" y="19" width="68" height="4" fill="#2dd4bf" fill-opacity="0.8" />
+      <rect x="148" y="19" width="30" height="4" fill="#fb923c" />
+
+      <rect y="32" width="184" height="10" fill="#0a1411" stroke="#2dd4bf" stroke-opacity="0.3" stroke-width="1" />
+      <rect x="4" y="35" width="96" height="4" fill="#2dd4bf" fill-opacity="0.6" />
+      <rect x="148" y="35" width="30" height="4" fill="#2dd4bf" fill-opacity="0.6" />
+    </g>
+  </g>
+</svg>

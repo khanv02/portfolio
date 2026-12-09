@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="360" viewBox="0 0 560 360" fill="none">
+  <!-- Background & Corner Registration Frame (Deep Navy / Cyber Cyan / Crimson Theme) -->
+  <rect width="560" height="360" fill="#0d1118" />
+  <rect x="18" y="18" width="524" height="324" stroke="#38bdf8" stroke-opacity="0.24" stroke-width="1.5" />
+  <g stroke="#38bdf8" stroke-width="2">
+    <path d="M18 12v12M12 18h12M542 12v12M536 18h12M18 336v12M12 342h12M542 336v12M536 342h12" />
+  </g>
+
+  <!-- LEFT: Camera Viewfinder Brackets & Geometric Vision Eye -->
+  <g transform="translate(52, 76)">
+    <rect width="208" height="208" fill="#171e2b" stroke="#38bdf8" stroke-width="2.5" />
+    <!-- Bold Corner ROI L-Brackets -->
+    <g stroke="#f43f5e" stroke-width="4" stroke-linecap="square">
+      <path d="M24 54V26H52" />
+      <path d="M156 26H184V54" />
+      <path d="M24 154V182H52" />
+      <path d="M156 182H184V154" />
+    </g>
+    <!-- Scan Crosshair -->
+    <line x1="36" y1="104" x2="172" y2="104" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 5" />
+    <!-- Geometric Eye Silhouette -->
+    <path d="M36 104Q104 42 172 104Q104 166 36 104Z" fill="#0d1118" stroke="#e6f1fb" stroke-width="4" />
+    <circle cx="104" cy="104" r="24" stroke="#38bdf8" stroke-width="3.5" />
+    <circle cx="104" cy="104" r="10" fill="#f43f5e" />
+  </g>
+
+  <!-- CENTER: Signal Flow Arrow -->
+  <g stroke="#f43f5e" stroke-width="3.5" stroke-linecap="square">
+    <line x1="264" y1="180" x2="300" y2="180" />
+    <path d="M289 170L301 180L289 190" />
+  </g>
+
+  <!-- RIGHT: Clean 3-Layer Neural Network (3 -> 4 -> 2 nodes) -->
+  <g>
+    <!-- Connections Layer 1 -> Layer 2 -->
+    <g stroke="#38bdf8" stroke-opacity="0.48" stroke-width="2">
+      <line x1="322" y1="100" x2="408" y2="78" />
+      <line x1="322" y1="100" x2="408" y2="146" />
+      <line x1="322" y1="100" x2="408" y2="214" />
+      <line x1="322" y1="180" x2="408" y2="78" />
+      <line x1="322" y1="180" x2="408" y2="146" />
+      <line x1="322" y1="180" x2="408" y2="214" />
+      <line x1="322" y1="180" x2="408" y2="282" />
+      <line x1="322" y1="260" x2="408" y2="146" />
+      <line x1="322" y1="260" x2="408" y2="214" />
+      <line x1="322" y1="260" x2="408" y2="282" />
+    </g>
+    <!-- Connections Layer 2 -> Output -->
+    <g stroke="#e6f1fb" stroke-opacity="0.72" stroke-width="2.4">
+      <line x1="408" y1="78" x2="494" y2="136" />
+      <line x1="408" y1="146" x2="494" y2="136" />
+      <line x1="408" y1="214" x2="494" y2="136" />
+      <line x1="408" y1="146" x2="494" y2="224" />
+      <line x1="408" y1="214" x2="494" y2="224" />
+      <line x1="408" y1="282" x2="494" y2="224" />
+    </g>
+
+    <!-- Input Nodes (3) -->
+    <g fill="#171e2b" stroke="#38bdf8" stroke-width="3.5">
+      <circle cx="322" cy="100" r="13" />
+      <circle cx="322" cy="180" r="13" />
+      <circle cx="322" cy="260" r="13" />
+    </g>
+
+    <!-- Hidden Nodes (4) -->
+    <g fill="#171e2b" stroke="#e6f1fb" stroke-width="3.5">
+      <circle cx="408" cy="78" r="13" />
+      <circle cx="408" cy="146" r="13" />
+      <circle cx="408" cy="214" r="13" />
+      <circle cx="408" cy="282" r="13" />
+    </g>
+
+    <!-- Output Nodes (2) -->
+    <circle cx="494" cy="136" r="16" fill="#f43f5e" stroke="#e6f1fb" stroke-width="3.5" />
+    <circle cx="494" cy="224" r="16" fill="#38bdf8" stroke="#e6f1fb" stroke-width="3.5" />
+  </g>
+</svg>

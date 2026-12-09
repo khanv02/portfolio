@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <!-- Left & right amber drag arrows -->
+  <path fill="#18130c" d="M1 15h4v2H1zM3 13h2v6H3zM27 15h4v2h-4zM27 13h2v6h-2z" />
+  <path fill="#e29b45" d="M2 15h2v2H2zM4 14h1v4H4zM28 15h2v2h-2zM27 14h1v4h-1z" />
+  <!-- Dark pixel outline for open hand -->
+  <path fill="#18130c" d="M12 6h2v7h-2zM15 5h2v8h-2zM18 6h2v7h-2zM21 8h2v7h-2zM9 13h2v6H9zM11 12h12v11H11zM13 23h8v2h-8z" />
+  <!-- Cream open pixel hand -->
+  <path fill="#efe1c2" d="M13 7h1v7h-1zM16 6h1v8h-1zM19 7h1v7h-1zM21 9h1v7h-1zM10 14h2v4h-2zM12 13h9v9h-9zM14 22h6v2h-6z" />
+  <!-- Subtle finger separation ticks -->
+  <path fill="#18130c" d="M14 10h1v4h-1zM17 10h1v4h-1zM20 11h1v4h-1z" />
+</svg>

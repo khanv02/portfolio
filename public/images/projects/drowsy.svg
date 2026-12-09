@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" fill="none">
+  <!-- Background & Subtle Editorial Frame (Deep Navy, Crimson Alert & Cyber Cyan Theme) -->
+  <rect width="640" height="400" fill="#0d1118" />
+  <rect x="18" y="18" width="604" height="364" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="1" />
+
+  <!-- Corner '+' Registration Marks -->
+  <g stroke="#38bdf8" stroke-width="1.5">
+    <path d="M18 12v12M12 18h12M622 12v12M616 18h12M18 376v12M12 382h12M622 376v12M616 382h12" />
+  </g>
+
+  <!-- Orthogonal Signal Bus -->
+  <g stroke="#38bdf8" stroke-width="2" stroke-linecap="square">
+    <path d="M338 134 H372" />
+    <path d="M338 286 H372" />
+    <path d="M355 134 V286" />
+  </g>
+  <g fill="#e6f1fb">
+    <circle cx="338" cy="134" r="3.5" />
+    <circle cx="372" cy="134" r="3.5" />
+    <circle cx="338" cy="286" r="3.5" />
+    <circle cx="372" cy="286" r="3.5" />
+  </g>
+
+  <!-- LEFT PANEL: Camera Viewfinder & MediaPipe Face Landmarker -->
+  <g transform="translate(48, 54)">
+    <rect width="290" height="292" fill="#171e2b" stroke="#38bdf8" stroke-width="2" />
+    <rect width="290" height="16" fill="#38bdf8" fill-opacity="0.18" />
+    <circle cx="12" cy="8" r="2.5" fill="#f43f5e" />
+    <circle cx="21" cy="8" r="2.5" fill="#38bdf8" />
+    <circle cx="276" cy="8" r="3" fill="#ef4444" />
+
+    <!-- Inner Dark Viewfinder -->
+    <rect x="16" y="30" width="258" height="246" fill="#0b0f16" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1" />
+
+    <!-- Camera Crop L-Brackets -->
+    <g stroke="#e6f1fb" stroke-opacity="0.8" stroke-width="1.5" stroke-linecap="square">
+      <path d="M28 54 V42 H40" />
+      <path d="M250 42 H262 V54" />
+      <path d="M28 252 V264 H40" />
+      <path d="M250 264 H262 V252" />
+    </g>
+
+    <!-- Geometric Face Silhouette -->
+    <path
+      d="M145 68 L188 84 L202 134 L194 192 L166 232 H124 L96 192 L88 134 L102 84 Z"
+      fill="#171e2b"
+      stroke="#38bdf8"
+      stroke-opacity="0.72"
+      stroke-width="2"
+    />
+
+    <!-- Subtle MediaPipe Mesh Lines -->
+    <g stroke="#38bdf8" stroke-opacity="0.28" stroke-width="1">
+      <path d="M145 68 V162 M102 84 L145 104 L188 84" />
+      <path d="M88 134 L114 134 L145 124 L176 134 L202 134" />
+      <path d="M96 192 L145 162 L194 192" />
+      <path d="M114 134 L96 192 L124 232 M176 134 L194 192 L166 232" />
+      <path d="M114 134 L145 196 L176 134" />
+    </g>
+
+    <!-- Jawline & Forehead Landmark Dots -->
+    <g fill="#38bdf8">
+      <circle cx="145" cy="68" r="2.2" />
+      <circle cx="145" cy="104" r="2.2" />
+      <circle cx="102" cy="84" r="2.2" />
+      <circle cx="188" cy="84" r="2.2" />
+      <circle cx="88" cy="134" r="2.2" />
+      <circle cx="202" cy="134" r="2.2" />
+      <circle cx="96" cy="192" r="2.2" />
+      <circle cx="194" cy="192" r="2.2" />
+      <circle cx="124" cy="232" r="2.2" />
+      <circle cx="166" cy="232" r="2.2" />
+    </g>
+
+    <!-- Minimalist Nose Bridge -->
+    <path d="M145 124 V160 M138 164 L145 160 L152 164" stroke="#38bdf8" stroke-opacity="0.85" stroke-width="1.5" stroke-linecap="square" />
+
+    <!-- Yawn / Mouth Detection Oval + Lip Landmarks -->
+    <ellipse cx="145" cy="196" rx="18" ry="9" fill="#0b0f16" stroke="#f43f5e" stroke-width="1.75" />
+    <g fill="#f43f5e">
+      <circle cx="127" cy="196" r="2" />
+      <circle cx="163" cy="196" r="2" />
+      <circle cx="145" cy="187" r="2" fill="#e6f1fb" />
+      <circle cx="145" cy="205" r="2" fill="#e6f1fb" />
+    </g>
+
+    <!-- Left Eye: Red ROI Brackets + Half-Closed Drooping Eyelid + EAR Caliper + 6 Landmarks -->
+    <g>
+      <path d="M90 124 H96 M90 124 V130 M138 124 H132 M138 124 V130 M90 144 H96 M90 144 V138 M138 144 H132 M138 144 V138" stroke="#ef4444" stroke-width="1.5" stroke-linecap="square" />
+      <path d="M96 134 Q114 128 132 134 Q114 137 96 134 Z" fill="#f43f5e" fill-opacity="0.6" />
+      <path d="M96 134 Q114 128 132 134 Q114 140 96 134 Z" stroke="#e6f1fb" stroke-width="1.5" />
+      <line x1="114" y1="129" x2="114" y2="139" stroke="#ef4444" stroke-width="1.5" />
+      <circle cx="96" cy="134" r="2" fill="#e6f1fb" />
+      <circle cx="132" cy="134" r="2" fill="#e6f1fb" />
+      <circle cx="108" cy="131" r="1.8" fill="#ef4444" />
+      <circle cx="120" cy="131" r="1.8" fill="#ef4444" />
+      <circle cx="108" cy="137" r="1.8" fill="#ef4444" />
+      <circle cx="120" cy="137" r="1.8" fill="#ef4444" />
+    </g>
+
+    <!-- Right Eye: Red ROI Brackets + Half-Closed Drooping Eyelid + EAR Caliper + 6 Landmarks -->
+    <g>
+      <path d="M152 124 H158 M152 124 V130 M200 124 H194 M200 124 V130 M152 144 H158 M152 144 V138 M200 144 H194 M200 144 V138" stroke="#ef4444" stroke-width="1.5" stroke-linecap="square" />
+      <path d="M158 134 Q176 128 194 134 Q176 137 158 134 Z" fill="#f43f5e" fill-opacity="0.6" />
+      <path d="M158 134 Q176 128 194 134 Q176 140 158 134 Z" stroke="#e6f1fb" stroke-width="1.5" />
+      <line x1="176" y1="129" x2="176" y2="139" stroke="#ef4444" stroke-width="1.5" />
+      <circle cx="158" cy="134" r="2" fill="#e6f1fb" />
+      <circle cx="194" cy="134" r="2" fill="#e6f1fb" />
+      <circle cx="170" cy="131" r="1.8" fill="#ef4444" />
+      <circle cx="182" cy="131" r="1.8" fill="#ef4444" />
+      <circle cx="170" cy="137" r="1.8" fill="#ef4444" />
+      <circle cx="182" cy="137" r="1.8" fill="#ef4444" />
+    </g>
+  </g>
+
+  <!-- RIGHT-TOP PANEL: EAR / PERCLOS Waveform -->
+  <g transform="translate(372, 54)">
+    <rect width="220" height="154" fill="#171e2b" stroke="#38bdf8" stroke-width="2" />
+    <rect width="220" height="16" fill="#38bdf8" fill-opacity="0.18" />
+    <circle cx="12" cy="8" r="2.5" fill="#f43f5e" />
+    <circle cx="21" cy="8" r="2.5" fill="#38bdf8" />
+
+    <!-- Inner Chart Plot -->
+    <rect x="14" y="28" width="192" height="112" fill="#0b0f16" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1" />
+
+    <!-- Subtle Horizontal Guide Lines -->
+    <g stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1">
+      <line x1="14" y1="52" x2="206" y2="52" />
+      <line x1="14" y1="74" x2="206" y2="74" />
+      <line x1="14" y1="118" x2="206" y2="118" />
+    </g>
+
+    <!-- Dashed Red EAR Threshold Line -->
+    <line x1="14" y1="96" x2="206" y2="96" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5 4" />
+
+    <!-- Shaded Red Alert Dip Area Under Threshold -->
+    <polygon points="114,96 126,122 146,126 166,120 186,96" fill="#ef4444" fill-opacity="0.28" />
+
+    <!-- Normal EAR Polyline (Above Threshold) -->
+    <polyline points="20,56 44,58 64,52 84,60 100,68 114,96" stroke="#e6f1fb" stroke-width="2" stroke-linejoin="round" />
+    <!-- Alert EAR Dip Polyline (Below Threshold) -->
+    <polyline points="114,96 126,122 146,126 166,120 186,96" stroke="#ef4444" stroke-width="2.25" stroke-linejoin="round" />
+    <!-- Recovery Segment -->
+    <polyline points="186,96 200,82" stroke="#e6f1fb" stroke-width="2" stroke-linejoin="round" />
+
+    <!-- Waveform Nodes -->
+    <g>
+      <circle cx="20" cy="56" r="2.5" fill="#38bdf8" />
+      <circle cx="64" cy="52" r="2.5" fill="#38bdf8" />
+      <circle cx="100" cy="68" r="2.5" fill="#38bdf8" />
+      <circle cx="114" cy="96" r="2.5" fill="#ef4444" />
+      <circle cx="126" cy="122" r="2.8" fill="#ef4444" />
+      <circle cx="146" cy="126" r="3" fill="#ef4444" />
+      <circle cx="166" cy="120" r="2.8" fill="#ef4444" />
+      <circle cx="186" cy="96" r="2.5" fill="#ef4444" />
+      <circle cx="200" cy="82" r="2.5" fill="#38bdf8" />
+    </g>
+  </g>
+
+  <!-- RIGHT-BOTTOM PANEL: Audio Alert & PERCLOS Severity Gauge -->
+  <g transform="translate(372, 226)">
+    <rect width="220" height="120" fill="#171e2b" stroke="#f43f5e" stroke-width="2" />
+    <rect width="220" height="16" fill="#f43f5e" fill-opacity="0.2" />
+    <circle cx="12" cy="8" r="2.5" fill="#f43f5e" />
+    <circle cx="21" cy="8" r="2.5" fill="#38bdf8" />
+    <circle cx="206" cy="8" r="3" fill="#ef4444" />
+
+    <!-- Speaker + Soundwaves Box -->
+    <rect x="16" y="30" width="84" height="76" fill="#0b0f16" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1" />
+    <!-- Geometric Speaker -->
+    <polygon points="28,60 39,60 52,48 52,88 39,76 28,76" fill="#e6f1fb" />
+    <!-- 3 Radiating Red Audio Alert Arcs -->
+    <g stroke="#ef4444" stroke-width="2" stroke-linecap="round">
+      <path d="M60 58 A12 12 0 0 1 60 78" />
+      <path d="M68 51 A20 20 0 0 1 68 85" />
+      <path d="M76 44 A28 28 0 0 1 76 92" />
+    </g>
+
+    <!-- Warning Triangle Icon -->
+    <path d="M158 32 L176 62 H140 Z" fill="#0b0f16" stroke="#ef4444" stroke-width="2" stroke-linejoin="round" />
+    <rect x="156.8" y="42" width="2.4" height="10" fill="#ef4444" />
+    <circle cx="158" cy="56" r="1.5" fill="#ef4444" />
+
+    <!-- 5-Segment PERCLOS Severity Bar -->
+    <g>
+      <rect x="114" y="72" width="16" height="9" fill="#38bdf8" />
+      <rect x="133" y="72" width="16" height="9" fill="#38bdf8" />
+      <rect x="152" y="72" width="16" height="9" fill="#f43f5e" />
+      <rect x="171" y="72" width="16" height="9" fill="#ef4444" />
+      <rect x="190" y="72" width="16" height="9" fill="#ef4444" />
+    </g>
+
+    <!-- Minimal CSV Log Pulse Dots & Ticks -->
+    <g>
+      <circle cx="118" cy="96" r="2.5" fill="#38bdf8" />
+      <rect x="125" y="94.5" width="18" height="3" fill="#38bdf8" fill-opacity="0.65" />
+      <circle cx="152" cy="96" r="2.5" fill="#e6f1fb" />
+      <rect x="159" y="94.5" width="18" height="3" fill="#e6f1fb" fill-opacity="0.65" />
+      <circle cx="186" cy="96" r="2.5" fill="#ef4444" />
+      <rect x="193" y="94.5" width="13" height="3" fill="#ef4444" />
+    </g>
+  </g>
+</svg>

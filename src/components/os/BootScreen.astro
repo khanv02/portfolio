@@ -1,0 +1,206 @@
+---
+import { profileData } from '../../data/profile';
+
+const bootLines = [
+  { tag: '[ OK ]', label: 'cs-year-3 memory', value: 'active' },
+  { tag: '[ OK ]', label: 'ts/js, python, c/c++', value: 'ready' },
+  { tag: '[ OK ]', label: 'postgresql, mongodb', value: 'ready' },
+  { tag: '[ OK ]', label: 'next.js, nest.js, supabase', value: 'ready' },
+  { tag: '[ OK ]', label: 'webgl.drv (three.js)', value: 'ready' },
+  { tag: '[ !! ]', label: 'coffee.sys', value: 'running low', warn: true },
+  { tag: '[ .. ]', label: 'mounting volumes', value: '4 / 4' },
+];
+---
+
+<div
+  id="os-boot-screen"
+  role="dialog"
+  aria-modal="true"
+  aria-label="System boot screen"
+  class="fixed inset-0 z-50 grid place-items-center bg-[var(--bg)] p-4 text-xs text-[var(--amber)]"
+>
+  <div class="w-full max-w-[560px]">
+    <!-- 1. Top Header Card with hard offset rust shadow + 5-color swatch strip -->
+    <div
+      class="relative border border-[var(--amber)] bg-[var(--bg)] px-6 pt-7 pb-8 text-center"
+      style="box-shadow: 5px 5px 0 var(--rust);"
+    >
+      <div class="font-display text-[46px] leading-none text-[var(--cream)]">
+        KHANG-OS
+      </div>
+      <div class="mt-2.5 text-[12px] uppercase tracking-[0.14em] text-[var(--amber)]">
+        VERSION 1.0 — {profileData.owner.location.toUpperCase()}
+      </div>
+
+      <!-- 5-block theme swatch strip -->
+      <div class="absolute inset-x-0 bottom-0 flex h-[10px] border-t border-[var(--amber)]/40">
+        <span class="w-1/5 bg-[#8c2a18]"></span>
+        <span class="w-1/5 bg-[var(--rust)]"></span>
+        <span class="w-1/5 bg-[var(--amber)]"></span>
+        <span class="w-1/5 bg-[var(--cream)]"></span>
+        <span class="w-1/5 bg-[var(--bg-elevated)]"></span>
+      </div>
+    </div>
+
+    <!-- 2. Lower BIOS Log Frame -->
+    <div class="mt-[22px] border border-[var(--amber)] bg-[var(--bg)] p-5">
+      <ul class="space-y-1 text-[13px] leading-[1.65]" data-boot-log>
+        {
+          bootLines.map((line, idx) => (
+            <li
+              data-boot-line={idx}
+              class="flex items-center justify-between gap-2 opacity-0 transition-opacity duration-100"
+            >
+              <span class="shrink-0">
+                <span class={line.warn ? 'text-[var(--rust)] mr-1.5' : 'text-[var(--amber)] mr-1.5'}>
+                  {line.tag}
+                </span>
+                <span>{line.label}</span>
+              </span>
+              <span class="flex-1 overflow-hidden border-b border-dotted border-[var(--amber)]/30"></span>
+              <span class="shrink-0 text-[var(--cream)]">{line.value}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <!-- Segmented Progress Bar -->
+      <div class="mt-4 border border-[var(--amber)] p-[3px]">
+        <div
+          data-boot-bar
+          class="boot-seg-bar h-[10px] transition-all duration-150"
+          style="width: 0%;"
+        ></div>
+      </div>
+    </div>
+
+    <!-- 3. Prompt & Sound Toggle -->
+    <div class="mt-6 flex flex-col items-center gap-3 text-center">
+      <button
+        type="button"
+        data-boot-enter
+        class="os-blink cursor-pointer text-[13px] uppercase tracking-[0.14em] text-[var(--cream)] opacity-0 transition-opacity duration-150"
+      >
+        ▮ PRESS ANY KEY TO ENTER ▮
+      </button>
+
+      <button
+        type="button"
+        data-boot-sound
+        aria-pressed="true"
+        class="cursor-pointer text-[11px] uppercase tracking-[0.14em] text-[var(--amber)]/75 hover:text-[var(--cream)]"
+      >
+        [S] SOUND: <span data-boot-sound-state>ON</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  try {
+    var navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+    var navEntry = navEntries && navEntries[0];
+    var isReload = Boolean(navEntry && navEntry.type === 'reload');
+    var forceBoot = sessionStorage.getItem('os-force-boot') === '1';
+    if (forceBoot) sessionStorage.removeItem('os-force-boot');
+
+    var alreadyBooted = sessionStorage.getItem('os-booted') === '1';
+    var fromInternal = false;
+    if (document.referrer) {
+      try {
+        fromInternal = new URL(document.referrer).origin === window.location.origin;
+      } catch (e) {}
+    }
+
+    if (!isReload && !forceBoot && (alreadyBooted || fromInternal)) {
+      sessionStorage.setItem('os-booted', '1');
+      var bootElImmediate = document.getElementById('os-boot-screen');
+      if (bootElImmediate) bootElImmediate.remove();
+    }
+  } catch (e) {}
+</script>
+
+<script>
+  import { playBootChime, playClickSound } from '../../scripts/os-sound';
+  import { safeStorageGet, safeStorageSet } from '../../scripts/storage';
+
+  const bootEl = document.getElementById('os-boot-screen');
+  if (bootEl && !document.documentElement.classList.contains('is-mobile-gate')) {
+    const lines = bootEl.querySelectorAll<HTMLElement>('[data-boot-line]');
+    const bar = bootEl.querySelector<HTMLElement>('[data-boot-bar]');
+    const enterPrompt = bootEl.querySelector<HTMLElement>('[data-boot-enter]');
+    const soundBtn = bootEl.querySelector<HTMLButtonElement>('[data-boot-sound]');
+    const soundState = bootEl.querySelector<HTMLElement>('[data-boot-sound-state]');
+
+    let muted = safeStorageGet('os-muted') === 'true';
+    const syncSound = () => {
+      if (soundState) soundState.textContent = muted ? 'OFF' : 'ON';
+      soundBtn?.setAttribute('aria-pressed', String(!muted));
+      soundBtn?.classList.toggle('line-through', muted);
+    };
+    syncSound();
+
+    soundBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      muted = !muted;
+      safeStorageSet('os-muted', String(muted));
+      syncSound();
+      if (!muted) playClickSound();
+      const topLabel = document.querySelector('[data-sound-label]');
+      if (topLabel) topLabel.textContent = muted ? 'Unmute sound' : 'Mute sound';
+    });
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let ready = false;
+    let dismissed = false;
+
+    const finishSequence = () => {
+      ready = true;
+      if (bar) bar.style.width = '100%';
+      enterPrompt?.classList.remove('opacity-0');
+    };
+
+    if (reducedMotion) {
+      lines.forEach((l) => l.classList.remove('opacity-0'));
+      finishSequence();
+    } else {
+      let step = 0;
+      const timer = window.setInterval(() => {
+        if (step < lines.length) {
+          lines[step].classList.remove('opacity-0');
+          step++;
+          const progress = Math.round((step / lines.length) * 100);
+          if (bar) bar.style.width = `${progress}%`;
+        } else {
+          window.clearInterval(timer);
+          finishSequence();
+        }
+      }, 105);
+    }
+
+    const dismiss = () => {
+      if (dismissed || !ready) return;
+      dismissed = true;
+      window.removeEventListener('keydown', onKeyDown);
+
+      // Mark booted for internal navigation returns & trigger CRT tube-on ignition
+      try {
+        sessionStorage.setItem('os-booted', '1');
+      } catch {}
+      playBootChime();
+      bootEl.remove();
+      window.dispatchEvent(new CustomEvent('os:boot-complete'));
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key.toLowerCase() === 's') {
+        soundBtn?.click();
+        return;
+      }
+      dismiss();
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    bootEl.addEventListener('click', dismiss);
+  }
+</script>

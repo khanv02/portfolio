@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <!-- Active burnt-orange grip arrows pulled inward -->
+  <path fill="#18130c" d="M3 15h4v2H3zM5 13h2v6H5zM25 15h4v2h-4zM25 13h2v6h-2z" />
+  <path fill="#d85a22" d="M4 15h2v2H4zM6 14h1v4H6zM26 15h2v2h-2zM25 14h1v4h-1z" />
+  <!-- Dark pixel outline for closed gripping fist -->
+  <path fill="#18130c" d="M11 10h11v13H11zM9 14h2v6H9zM13 23h8v2h-8z" />
+  <!-- Cream closed pixel fist -->
+  <path fill="#efe1c2" d="M12 11h9v11h-9zM10 15h2v4h-2zM14 22h6v2h-6z" />
+  <!-- Knuckle grip creases -->
+  <path fill="#d85a22" d="M14 11h1v4h-1zM17 11h1v4h-1zM20 11h1v4h-1z" />
+</svg>

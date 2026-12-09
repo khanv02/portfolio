@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="360" viewBox="0 0 560 360" fill="none">
+  <!-- Background & Corner Registration Frame (Deep Pine / Teal Theme) -->
+  <rect width="560" height="360" fill="#0c1714" />
+  <rect x="18" y="18" width="524" height="324" stroke="#2dd4bf" stroke-opacity="0.24" stroke-width="1.5" />
+  <g stroke="#2dd4bf" stroke-width="2">
+    <path d="M18 12v12M12 18h12M542 12v12M536 18h12M18 336v12M12 342h12M542 336v12M536 342h12" />
+  </g>
+
+  <!-- Orthogonal Bus Lines -->
+  <g stroke="#2dd4bf" stroke-width="3" stroke-linecap="square">
+    <path d="M262 180H304V112H334" />
+    <path d="M304 180V248H334" />
+  </g>
+  <g fill="#dcfce7">
+    <circle cx="262" cy="180" r="5" />
+    <circle cx="334" cy="112" r="5" />
+    <circle cx="334" cy="248" r="5" />
+  </g>
+
+  <!-- LEFT-CENTER: Iconic 3-Tier Database Cylinder -->
+  <g transform="translate(180, 180)">
+    <path d="M-82 32V74A82 24 0 0 0 82 74V32" fill="#132620" stroke="#2dd4bf" stroke-width="3.2" />
+    <ellipse cx="0" cy="32" rx="82" ry="24" fill="#132620" stroke="#2dd4bf" stroke-width="3.2" />
+
+    <path d="M-82 -16V26A82 24 0 0 0 82 26V-16" fill="#132620" stroke="#4ade80" stroke-width="3.2" />
+    <ellipse cx="0" cy="-16" rx="82" ry="24" fill="#132620" stroke="#4ade80" stroke-width="3.2" />
+
+    <path d="M-82 -68V-22A82 24 0 0 0 82 -22V-68" fill="#132620" stroke="#dcfce7" stroke-width="3.2" />
+    <ellipse cx="0" cy="-68" rx="82" ry="24" fill="#dcfce7" />
+    <ellipse cx="0" cy="-68" rx="42" ry="11" fill="#132620" stroke="#4ade80" stroke-width="2.5" />
+  </g>
+
+  <!-- TOP-RIGHT: REST API Endpoint Box -->
+  <g transform="translate(334, 62)">
+    <rect width="174" height="100" fill="#132620" stroke="#dcfce7" stroke-width="3" />
+    <rect width="174" height="22" fill="#2dd4bf" fill-opacity="0.22" />
+    <circle cx="15" cy="11" r="3.5" fill="#fb923c" />
+    <circle cx="28" cy="11" r="3.5" fill="#4ade80" />
+    <rect x="20" y="38" width="44" height="14" fill="#4ade80" />
+    <rect x="74" y="40" width="78" height="10" fill="#dcfce7" />
+    <rect x="20" y="64" width="44" height="14" fill="#fb923c" />
+    <rect x="74" y="66" width="60" height="10" fill="#2dd4bf" />
+  </g>
+
+  <!-- BOTTOM-RIGHT: RLS Security Shield & Cloud Storage Block -->
+  <g transform="translate(334, 198)">
+    <rect width="174" height="100" fill="#132620" stroke="#2dd4bf" stroke-width="3" />
+    <!-- Geometric Shield -->
+    <path
+      d="M52 20L80 29V54C80 69 68 80 52 86C36 80 24 69 24 54V29Z"
+      fill="#0c1714"
+      stroke="#dcfce7"
+      stroke-width="3"
+    />
+    <path d="M42 52L49 60L64 43" stroke="#4ade80" stroke-width="4" stroke-linecap="square" />
+    <!-- Object Storage Tiles -->
+    <rect x="102" y="26" width="52" height="20" fill="#2dd4bf" />
+    <rect x="102" y="54" width="52" height="20" fill="#fb923c" />
+  </g>
+</svg>

@@ -1,0 +1,439 @@
+---
+import { profileData } from '../../data/profile';
+---
+
+<!-- 1. HERO SECTION -->
+<section class="relative overflow-hidden border-b border-[var(--border)]">
+  <canvas
+    id="hero-canvas"
+    class="pointer-events-none absolute inset-0 h-full w-full opacity-80"
+    aria-hidden="true"
+  ></canvas>
+
+  <div class="relative z-10 mx-auto max-w-[1440px] px-4 py-16 sm:px-8 sm:py-24 lg:py-28">
+    <p
+      data-hero-stagger
+      class="mb-4 text-sm uppercase tracking-[0.2em] text-[var(--rust)]"
+    >
+      {profileData.hero.kicker}
+    </p>
+
+    <h1
+      data-hero-stagger
+      class="font-display max-w-4xl text-5xl leading-[1.04] text-[var(--cream)] sm:text-7xl lg:text-[5.25rem]"
+    >
+      {profileData.hero.title}
+    </h1>
+
+    <div
+      data-hero-stagger
+      class="mt-12 grid gap-8 border-t border-[var(--border)] pt-8 md:grid-cols-2 lg:gap-16"
+    >
+      <div>
+        <h2 class="mb-2 text-sm uppercase tracking-widest text-[var(--rust)]">
+          {profileData.hero.todayTitle}
+        </h2>
+        <p class="max-w-xl text-[15px] leading-relaxed text-[var(--amber)]/95 sm:text-base">
+          {profileData.hero.todayBody}
+        </p>
+      </div>
+      <div>
+        <h2 class="mb-2 text-sm uppercase tracking-widest text-[var(--rust)]">
+          {profileData.hero.backgroundTitle}
+        </h2>
+        <p class="max-w-xl text-[15px] leading-relaxed text-[var(--amber)]/95 sm:text-base">
+          {profileData.hero.backgroundBody}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. FOUR HATS / CAPABILITIES -->
+<section id="roles" class="border-b border-[var(--border)] py-16 sm:py-24">
+  <div class="mx-auto max-w-[1440px] px-4 sm:px-8">
+      <div class="mb-12 flex flex-col gap-2">
+        <span class="text-sm uppercase tracking-[0.2em] text-[var(--rust)]">
+          {profileData.rolesSection.kicker}
+        </span>
+        <h2 class="font-display text-5xl text-[var(--cream)] sm:text-6xl">
+          {profileData.rolesSection.title}
+        </h2>
+      </div>
+
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        profileData.rolesSection.roles.map((role) => (
+          <article
+            data-reveal
+            class="flex flex-col justify-between border-t border-[var(--border)] pt-6"
+          >
+            <div>
+              <div class="mb-4 flex items-center justify-between">
+                <span class="text-xs tracking-widest text-[var(--muted)]">
+                  {role.kicker}
+                </span>
+                <span class="font-display text-3xl text-[var(--rust)]">{role.glyph}</span>
+              </div>
+              <div class="mb-5 border border-[var(--border)] bg-[var(--bg)] p-1">
+                <canvas
+                  data-role-canvas={role.id}
+                  data-role-label={role.title}
+                  data-role-image={role.image || ''}
+                  width="280"
+                  height="180"
+                  class="block aspect-[14/9] w-full"
+                ></canvas>
+              </div>
+              <h3 class="font-display mb-3 text-4xl text-[var(--cream)]">{role.title}</h3>
+              <p class="mb-6 text-sm leading-relaxed text-[var(--amber)]/90">
+                {role.description}
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              {role.tags.map((tag) => (
+                <span class="os-pill px-2.5 py-1 text-xs uppercase tracking-wider">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<!-- 3. AI WORKFLOW + THREE.JS ISOMETRIC CUBE -->
+<section id="workflow" class="border-b border-[var(--border)] py-16 sm:py-24">
+  <div class="mx-auto max-w-[1440px] px-4 sm:px-8">
+    <div data-reveal class="mb-10 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <span class="text-xs uppercase tracking-[0.2em] text-[var(--rust)]">
+          {profileData.workflowSection.kicker}
+        </span>
+        <h2 class="font-display mt-2 text-4xl text-[var(--cream)] sm:text-5xl">
+          {profileData.workflowSection.title}
+        </h2>
+      </div>
+      <span class="text-xs text-[var(--muted)]">{profileData.workflowSection.subtitle}</span>
+    </div>
+
+    <div
+      data-reveal
+      class="grid items-center gap-10 py-4 lg:grid-cols-12"
+    >
+      <!-- Left: Three.js Isometric Cube Canvas -->
+      <div class="relative aspect-square w-full max-h-[460px] lg:col-span-6">
+        <canvas id="ai-workflow-canvas" class="h-full w-full"></canvas>
+        <div class="pointer-events-none absolute top-4 left-4 flex items-start gap-2">
+          <div class="border-l-2 border-[var(--amber)] bg-[var(--bg)]/80 pl-3 pr-2 py-0.5">
+            <div data-diagram-label class="text-xs tracking-widest text-[var(--cream)]">
+              {profileData.workflowSection.scenes[0].diagramLabel}
+            </div>
+            <div data-diagram-sublabel class="text-[10px] tracking-wider text-[var(--muted)]">
+              {profileData.workflowSection.scenes[0].diagramSublabel}
+            </div>
+          </div>
+          <svg
+            width="52"
+            height="32"
+            viewBox="0 0 52 32"
+            fill="none"
+            class="mt-2 shrink-0 text-[var(--amber)]"
+            aria-hidden="true"
+          >
+            <path d="M 0 4 H 28 L 48 26" stroke="currentColor" stroke-width="1.5" />
+            <rect x="45" y="23" width="5" height="5" fill="var(--cream)" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Right: Scene Details -->
+      <div class="lg:col-span-6">
+        {
+          profileData.workflowSection.scenes.map((scene, idx) => (
+            <div
+              data-workflow-panel
+              data-diagram-label={scene.diagramLabel}
+              data-diagram-sublabel={scene.diagramSublabel}
+              class={idx === 0 ? 'block' : 'hidden'}
+            >
+              <div class="mb-4 flex items-center gap-4">
+                <span class="font-display text-5xl text-[var(--rust)] sm:text-6xl">
+                  {scene.index}
+                </span>
+                <span class="text-xs uppercase tracking-[0.2em] text-[var(--muted)]">
+                  {scene.kicker} ————
+                </span>
+              </div>
+
+              <h3 class="font-display mb-4 text-4xl text-[var(--cream)] sm:text-5xl">
+                {scene.title}
+              </h3>
+
+              <p class="mb-6 max-w-xl text-[15px] leading-relaxed text-[var(--amber)]/95 sm:text-base">
+                {scene.description}
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                {scene.pills.map((pill) => (
+                  <span class="os-pill px-3 py-1 text-xs uppercase tracking-wider">
+                    {pill}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Bottom Centered 3-Scene Rail -->
+    <div class="mt-6 mb-4 flex flex-col items-center gap-3">
+      <div class="flex flex-wrap justify-center gap-2">
+        {
+          profileData.workflowSection.scenes.map((scene, idx) => (
+            <button
+              type="button"
+              data-workflow-btn
+              data-scene-label={scene.label}
+              data-active={idx === 0 ? 'true' : 'false'}
+              class="os-pill cursor-pointer px-3 py-1.5 text-xs"
+            >
+              {scene.index} · {scene.label}
+            </button>
+          ))
+        }
+      </div>
+      <div class="h-[2px] w-48 bg-[var(--border)]">
+        <div
+          data-workflow-progress
+          class="h-full bg-[var(--amber)] transition-all duration-300"
+          style="width: 33.33%;"
+        ></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. BRANCH NAVIGATION & PROJECTS -->
+<section id="branches" class="border-b border-[var(--border)] py-16 sm:py-24">
+  <div class="mx-auto max-w-[1440px] px-4 sm:px-8">
+    <div data-reveal class="mb-8 flex flex-col gap-2">
+      <span class="text-xs uppercase tracking-[0.2em] text-[var(--rust)]">
+        {profileData.branchesSection.kicker}
+      </span>
+      <h2 class="font-display text-4xl text-[var(--cream)] sm:text-5xl">
+        {profileData.branchesSection.title}
+      </h2>
+      <p class="text-xs text-[var(--muted)]">{profileData.branchesSection.subtitle}</p>
+    </div>
+
+    <!-- Terminal Git Header + Branch Filter Pills -->
+    <div
+      data-reveal
+      class="mb-8 border border-[var(--border)] bg-[var(--bg-elevated)]/80 p-4"
+    >
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)]/60 pb-3 text-xs">
+        <code class="text-[var(--cream)]">
+          khang@hcm:~$ git checkout <span data-git-branch class="text-[var(--amber)]">main</span>
+          -- <span data-git-hash class="text-[var(--rust)]">{profileData.branchesSection.projects[0]?.hash || 'HEAD'}</span>
+        </code>
+        <span class="text-[11px] text-[var(--muted)]">
+          {profileData.branchesSection.projects.length} commits · {profileData.branchesSection.branches.length - 1} branches
+        </span>
+      </div>
+
+      <!-- Branch Pills -->
+      <div class="mb-4 flex flex-wrap gap-2" role="tablist" aria-label="Branch navigation">
+        {
+          profileData.branchesSection.branches.map((branch, idx) => (
+            <button
+              type="button"
+              data-branch-btn={branch.id}
+              data-active={idx === 0 ? 'true' : 'false'}
+              class="os-pill cursor-pointer px-3 py-1 text-xs"
+            >
+              ⎇ {branch.name}
+            </button>
+          ))
+        }
+      </div>
+
+      <!-- Git Graph Commit Nodes -->
+      <div class="flex flex-wrap items-center gap-2 border-t border-[var(--border)]/50 pt-3">
+        <span class="mr-2 text-[11px] uppercase tracking-wider text-[var(--muted)]">
+          Commits:
+        </span>
+        {
+          profileData.branchesSection.projects.map((proj, idx) => (
+            <button
+              type="button"
+              data-commit-btn
+              data-commit-hash={proj.hash}
+              data-commit-branch={proj.branch}
+              data-commit-project={proj.id}
+              data-active={idx === 0 ? 'true' : 'false'}
+              class="os-pill cursor-pointer px-2.5 py-1 text-[11px]"
+            >
+              ● {proj.hash} ({proj.year} — {proj.title})
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Project Cards Grid (Tracked for Dwell Time & Link Clicks) -->
+    <div class="grid gap-6 md:grid-cols-2">
+      {
+        profileData.branchesSection.projects.map((project) => (
+          <article
+            data-project-id={project.id}
+            data-project-title={project.title}
+            data-project-branch={project.branch}
+            class="flex flex-col justify-between border border-[var(--border)] bg-[var(--bg-elevated)]/60 p-6 transition-all hover:border-[var(--amber)]"
+          >
+            <div>
+              <div class="mb-4 flex items-center justify-between border-b border-[var(--border)]/60 pb-3 text-xs">
+                <span class="text-[var(--rust)]">
+                  {project.index} · ⎇ {project.branch}
+                </span>
+                <span class="text-[var(--muted)]">
+                  #{project.hash} · {project.year}
+                </span>
+              </div>
+
+              <h3 class="font-display mb-1 text-4xl text-[var(--cream)] sm:text-5xl">
+                {project.title}
+              </h3>
+              <p class="mb-4 text-xs uppercase tracking-wider text-[var(--muted)]">
+                {project.role}
+              </p>
+
+              <p class="mb-6 text-sm leading-relaxed text-[var(--amber)]/90">
+                {project.summary}
+              </p>
+            </div>
+
+            <div>
+              <div class="mb-5 flex flex-wrap gap-2">
+                {project.stack.map((tech) => (
+                  <span class="os-pill px-2.5 py-1 text-xs">{tech}</span>
+                ))}
+              </div>
+
+              <div class="flex flex-wrap gap-3 border-t border-[var(--border)]/50 pt-4 text-xs">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-project-link
+                    data-project-id={project.id}
+                    data-project-title={project.title}
+                    data-link-type="live"
+                    class="os-btn-primary px-3.5 py-1.5"
+                  >
+                    Open project ↗
+                  </a>
+                )}
+                {project.repoUrl && (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-project-link
+                    data-project-id={project.id}
+                    data-project-title={project.title}
+                    data-link-type="repo"
+                    class={`${project.liveUrl ? 'os-pill' : 'os-btn-primary'} px-3.5 py-1.5`}
+                  >
+                    Source code ↗
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<!-- 5. FOOTER CTA -->
+<footer class="pt-16 pb-24 sm:pt-24 sm:pb-28">
+  <div class="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-8">
+    <div>
+      <p class="mb-2 text-xs uppercase tracking-[0.2em] text-[var(--rust)]">04 / contact.app</p>
+      <h2 class="font-display text-4xl text-[var(--cream)] sm:text-5xl">
+        {profileData.footer.title}
+      </h2>
+    </div>
+    <button
+      type="button"
+      data-open-contact
+      class="os-btn-primary cursor-pointer px-6 py-3 text-xs uppercase tracking-wider"
+    >
+      {profileData.footer.ctaLabel}
+    </button>
+  </div>
+  <div class="mx-auto mt-10 max-w-[1440px] border-t border-[var(--border)]/40 px-4 pt-4 text-xs text-[var(--muted)] sm:px-8">
+    CRT OS UI cloned &amp; rebuilt from scratch for 3D / UI-UX study — original design by{' '}
+    <a
+      href="https://eddy-naboulet.dev"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-[var(--amber)] hover:text-[var(--cream)] underline underline-offset-4"
+    >
+      eddy-naboulet.dev ↗
+    </a>
+  </div>
+</footer>
+
+<script>
+  if (!document.documentElement.classList.contains('is-mobile-gate')) {
+    let disposed = false;
+    let cleanups: Array<(() => void) | undefined> = [];
+
+    const runCleanup = () => {
+      if (disposed) return;
+      disposed = true;
+      for (const fn of cleanups) fn?.();
+      cleanups = [];
+    };
+
+    const onPageHide = (e: PageTransitionEvent) => {
+      if (e.persisted) return;
+      runCleanup();
+    };
+    window.addEventListener('pagehide', onPageHide);
+
+    Promise.all([
+      import('../../scripts/three/hero-particles'),
+      import('../../scripts/three/workflow-cube'),
+      import('../../scripts/three/role-emblems'),
+      import('../../scripts/animations'),
+      import('../../lib/analytics'),
+    ]).then(([heroMod, cubeMod, rolesMod, animMod, analyticsMod]) => {
+      if (disposed) return;
+      const heroCanvas = document.querySelector<HTMLCanvasElement>('#hero-canvas');
+      const workflowCanvas = document.querySelector<HTMLCanvasElement>('#ai-workflow-canvas');
+
+      const cleanupHero = heroCanvas ? heroMod.initHeroParticles(heroCanvas) : undefined;
+      const workflowCtrl = workflowCanvas ? cubeMod.initWorkflowScene(workflowCanvas) : undefined;
+      const cleanupRoles = rolesMod.initRoleEmblems();
+      const cleanupAnim = animMod.initAnimations(workflowCtrl);
+      const cleanupDwell = analyticsMod.setupProjectDwellTracking();
+
+      cleanups = [
+        cleanupHero,
+        workflowCtrl ? () => workflowCtrl.dispose() : undefined,
+        cleanupRoles,
+        cleanupAnim,
+        cleanupDwell,
+      ];
+    });
+  }
+</script>

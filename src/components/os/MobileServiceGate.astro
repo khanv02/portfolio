@@ -1,0 +1,97 @@
+---
+import { ownerInfo } from '../../data/owner';
+---
+
+<section
+  id="mobile-service-gate"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Desktop view required"
+  class="fixed inset-0 z-[55] flex-col items-center justify-center overflow-y-auto bg-[var(--bg)] px-5 py-8 text-[var(--amber)]"
+>
+  <div
+    class="w-full max-w-[440px] border-2 border-[var(--amber)] bg-[var(--bg-elevated)]/92 p-5"
+    style="box-shadow: 5px 5px 0 var(--rust);"
+  >
+    <!-- Header Status Strip -->
+    <div class="mb-3 flex items-center justify-between border-b border-[var(--border)] pb-2.5 text-[11px] uppercase tracking-[0.18em]">
+      <span class="text-[var(--rust)]">ERR_DESKTOP_REQUIRED</span>
+      <span class="text-[var(--muted)]">503 // MOBILE</span>
+    </div>
+
+    <!-- Headline & Message -->
+    <h2 class="font-display text-4xl leading-none text-[var(--cream)] sm:text-5xl">
+      No desktop signal
+    </h2>
+    <p class="mt-2.5 text-xs leading-relaxed text-[var(--amber)]/90">
+      KHANG-OS 3D experience is built for desktop screens (≥ 768px). Open this
+      portfolio on a laptop or PC — or jump a few cacti below while offline.
+    </p>
+
+    <!-- Playable CRT Dino Runner Stage -->
+    <div class="mt-4">
+      <div class="mb-1.5 flex items-center justify-between text-[11px] uppercase tracking-[0.16em]">
+        <span data-dino-status class="text-[var(--cream)]">TAP TO JUMP · RUN</span>
+        <span data-dino-hi class="text-[var(--muted)] tabular-nums">HI 00000</span>
+      </div>
+
+      <div class="border-2 border-[var(--amber)] bg-[var(--bg)] p-1.5">
+        <canvas
+          id="mobile-dino-canvas"
+          width="360"
+          height="140"
+          class="block aspect-[18/7] w-full cursor-pointer touch-manipulation"
+          style="image-rendering: pixelated;"
+        ></canvas>
+      </div>
+
+      <button
+        type="button"
+        data-dino-jump
+        class="mt-3 min-h-[48px] w-full cursor-pointer touch-manipulation border-2 border-[var(--amber)] bg-[var(--amber)]/15 text-xs uppercase tracking-[0.18em] text-[var(--cream)] transition-colors hover:bg-[var(--amber)] hover:text-[var(--bg)] active:bg-[var(--amber)] active:text-[var(--bg)]"
+      >
+        [ TAP / SPACE ] JUMP
+      </button>
+    </div>
+
+    <!-- Quick Links for Mobile Visitors / Recruiters -->
+    <div class="mt-4 flex items-center justify-between gap-2.5 border-t border-[var(--border)] pt-3 text-xs">
+      <a
+        href={`mailto:${ownerInfo.email}`}
+        class="os-btn-primary flex-1 px-3 py-2 text-center"
+      >
+        Email Khang
+      </a>
+      <a
+        href={ownerInfo.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="os-pill flex-1 px-3 py-2 text-center"
+      >
+        GitHub ↗
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initMobileDino } from '../../scripts/mobile-dino';
+
+  const root = document.documentElement;
+  if (root.classList.contains('is-mobile-gate')) {
+    initMobileDino();
+  }
+
+  // Reload cleanly if a desktop window was shrunk below 768px and later expanded back
+  const isMobileUa = root.dataset.mobileUa === '1';
+  if (!isMobileUa) {
+    let wasMobileGate = root.classList.contains('is-mobile-gate');
+    window.addEventListener('resize', () => {
+      const shouldGate = window.innerWidth < 768;
+      if (shouldGate !== wasMobileGate) {
+        wasMobileGate = shouldGate;
+        window.location.reload();
+      }
+    });
+  }
+</script>

@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProfileView from '../components/profile/ProfileView.astro';
+import { profileData } from '../data/profile';
+---
+
+<BaseLayout
+  title={`Profile — ${profileData.owner.name}`}
+  description={profileData.seo.description}
+  breadcrumb="profile.sys"
+>
+  <ProfileView />
+</BaseLayout>

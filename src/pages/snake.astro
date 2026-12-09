@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { DESKTOP_SPACES } from '../config/os';
+import { ownerInfo, pageSeo } from '../data/owner';
+---
+
+<BaseLayout
+  title={`Snake CRT — ${ownerInfo.name}`}
+  description={pageSeo.snake.description}
+  breadcrumb="snake.exe"
+>
+  <section class="relative flex min-h-[calc(100vh-84px)] w-full items-center justify-center overflow-hidden px-4 py-6">
+    <h1 class="sr-only">Snake CRT — {ownerInfo.name}</h1>
+    <!-- Dimmed Desktop Context Behind Window -->
+    <div class="pointer-events-none absolute inset-0 mx-auto max-w-[1440px] opacity-30" aria-hidden="true">
+      {
+        DESKTOP_SPACES.map((s) => (
+          <div class={`absolute flex flex-col gap-0.5 ${s.position.replace(/\bitems-(start|end)\b/g, '').trim()}`}>
+            <span class="font-display text-xl text-[var(--rust)] sm:text-2xl">{s.num}</span>
+            <span class="text-[11px] text-[var(--muted)]">{s.file}</span>
+            <span class="text-xl text-[var(--cream)] sm:text-2xl">{s.title}</span>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Retro OS Window (Matching doom.exe 694px frame) -->
+    <section
+      role="dialog"
+      aria-label="snake.exe"
+      class="relative z-10 w-full max-w-[694px] border-[3px] border-[var(--amber)] bg-[var(--bg)]"
+      style="box-shadow: 6px 6px 0 var(--rust);"
+    >
+      <!-- Title Bar (43px) -->
+      <div class="relative flex h-[43px] items-center border-b-[3px] border-[var(--amber)] px-2">
+        <a
+          href="/"
+          aria-label="Close snake.exe"
+          class="group flex h-[34px] w-[38px] items-center justify-center"
+        >
+          <span class="flex h-[22px] w-[22px] items-center justify-center rounded-full border-2 border-[var(--amber)] text-[11px] leading-none text-[var(--amber)] transition-colors group-hover:bg-[var(--amber)] group-hover:text-[var(--bg)]">
+            ✕
+          </span>
+        </a>
+        <span class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-[14px] tracking-[0.04em] text-[var(--amber)]">
+          snake.exe
+        </span>
+      </div>
+
+      <!-- Window Body -->
+      <div class="p-3">
+        <div class="grid gap-[10px]">
+          <!-- Pixelated 8:5 Stage Box with Dashed Cream Focus Outline -->
+          <div
+            tabindex="0"
+            data-snake-stage
+            class="relative aspect-[8/5] w-full border-2 border-[var(--amber)] bg-[var(--bg)] outline-2 outline-dashed outline-[var(--cream)] outline-offset-[3px] focus:outline-[var(--cream)]"
+          >
+            <canvas
+              id="snake-canvas"
+              width="320"
+              height="200"
+              class="block h-full w-full"
+              style="image-rendering: pixelated;"
+            ></canvas>
+
+            <!-- Start / Game Over Overlay -->
+            <div
+              data-snake-overlay
+              class="absolute inset-0 flex flex-col items-center justify-center bg-[var(--bg)]/88 p-4 text-center"
+            >
+              <div class="font-display text-5xl leading-none text-[var(--cream)] sm:text-6xl">
+                SNAKE CRT
+              </div>
+              <p data-snake-status class="mt-3 text-xs uppercase tracking-[0.14em] text-[var(--amber)]">
+                SCORE: 0 · BEST: <span data-snake-best>0</span>
+              </p>
+              <button
+                type="button"
+                data-snake-start
+                class="mt-5 cursor-pointer border-2 border-[var(--amber)] bg-[var(--bg)] px-5 py-2 text-xs uppercase tracking-[0.14em] text-[var(--cream)] transition-colors hover:bg-[var(--amber)] hover:text-[var(--bg)]"
+              >
+                [ ENTER ] START GAME
+              </button>
+            </div>
+          </div>
+
+          <!-- 8-Column Control Deck (Matching doom.exe controls) -->
+          <div class="grid grid-cols-4 gap-[6px] sm:grid-cols-8" aria-label="Snake controls">
+            <button type="button" data-ctrl="enter" class="snake-btn">Enter</button>
+            <button type="button" data-ctrl="pause" class="snake-btn">Pause</button>
+            <button type="button" data-dir="left" class="snake-btn">←</button>
+            <button type="button" data-dir="up" class="snake-btn">↑</button>
+            <button type="button" data-dir="down" class="snake-btn">↓</button>
+            <button type="button" data-dir="right" class="snake-btn">→</button>
+            <button type="button" data-ctrl="boost" class="snake-btn">Boost</button>
+            <button type="button" data-ctrl="reset" class="snake-btn">Reset</button>
+          </div>
+
+          <!-- Keyboard Legend -->
+          <p class="text-center text-[11px] uppercase leading-tight tracking-[0.03em] text-[var(--amber)] sm:text-[12.5px]">
+            Arrows / WASD · Enter start · Space pause · Shift boost · R reset · Esc close
+          </p>
+
+          <!-- Attribution Note -->
+          <p class="text-center text-[10px] uppercase leading-tight tracking-[0.03em] text-[var(--amber)]/65">
+            SNAKE.EXE © KHANG-OS · 320×200 PIXEL CANVAS · ZERO DEPENDENCIES
+          </p>
+        </div>
+      </div>
+    </section>
+  </section>
+</BaseLayout>
+
+<style>
+  .snake-btn {
+    min-height: 44px;
+    padding: 6px 4px;
+    border: 2px solid var(--amber);
+    background: var(--bg);
+    color: var(--amber);
+    font-family: "DotGothic16", monospace;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  .snake-btn:hover,
+  .snake-btn:active {
+    background: var(--amber);
+    color: var(--bg);
+  }
+</style>
+
+<script>
+  if (!document.documentElement.classList.contains('is-mobile-gate')) {
+    import('../scripts/snake-game').then((m) => m.initSnakeGame());
+  }
+</script>

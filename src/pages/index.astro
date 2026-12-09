@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BootScreen from '../components/os/BootScreen.astro';
+import HomeRouteEmblems from '../components/os/HomeRouteEmblems.astro';
+import { DESKTOP_SPACES } from '../config/os';
+import { ownerInfo } from '../data/owner';
+
+const spaces = DESKTOP_SPACES;
+---
+
+<BaseLayout title={`${ownerInfo.name} — ${ownerInfo.role}`}>
+  <BootScreen />
+  <section
+    id="desktop-stage"
+    class="relative flex h-[calc(100vh-50px)] min-h-[560px] w-full items-center justify-center overflow-hidden"
+    aria-label="Desktop"
+  >
+    <!-- 3D Desktop Centerpiece (renders particles over centered emblem cleanly without blocking clicks) -->
+    <canvas
+      id="desktop-canvas"
+      class="pointer-events-none absolute inset-0 z-[7] h-full w-full"
+      aria-hidden="true"
+    ></canvas>
+
+    <HomeRouteEmblems />
+
+    <!-- Optional CRT-Dithered Portrait (renders only if ownerInfo.avatar is set) -->
+    {
+      ownerInfo.avatar && (
+        <canvas
+          id="desktop-avatar-canvas"
+          data-avatar-src={ownerInfo.avatar}
+          width="420"
+          height="420"
+          class="pointer-events-none absolute z-[5] h-[360px] w-[360px] opacity-90 sm:h-[420px] sm:w-[420px]"
+          aria-hidden="true"
+        ></canvas>
+      )
+    }
+
+    <!-- Center Masthead -->
+    <header class="pointer-events-none relative z-10 flex flex-col items-center px-4 text-center">
+      <span
+        data-type-reveal
+        class="mb-3 border border-[var(--border)] bg-[var(--bg)]/85 px-3 py-1 text-xs uppercase tracking-[0.22em] text-[var(--amber)]"
+      >
+        {ownerInfo.role}
+      </span>
+      <h1
+        data-type-reveal
+        class="font-display text-6xl leading-none text-[var(--cream)] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] sm:text-8xl lg:text-[7rem]"
+      >
+        {ownerInfo.name}
+      </h1>
+    </header>
+
+    <!-- 4 Corner Desktop Spaces -->
+    <nav class="pointer-events-none absolute inset-0 z-20 mx-auto max-w-[1440px]" aria-label="Desktop spaces">
+      {
+        spaces.map((space) => (
+          <button
+            type="button"
+            data-desktop-space={space.id}
+            data-space-href={space.href}
+            data-space-action={space.action}
+            class={`pointer-events-auto group absolute flex cursor-pointer flex-col gap-0.5 transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--cream)] ${space.position}`}
+          >
+            <span class="font-display text-2xl text-[var(--rust)] sm:text-3xl">
+              {space.num}
+            </span>
+            <span data-type-reveal class="text-xs text-[var(--muted)]">{space.file}</span>
+            <span
+              data-type-reveal
+              class="text-2xl text-[var(--cream)] transition-colors group-hover:text-[var(--amber)] sm:text-3xl"
+            >
+              {space.title}
+            </span>
+            <span class="mt-1.5 inline-block bg-[var(--amber)] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-widest text-[var(--bg)] opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
+              ENTER ▸
+            </span>
+          </button>
+        ))
+      }
+    </nav>
+  </section>
+</BaseLayout>
+
+<script>
+  if (!document.documentElement.classList.contains('is-mobile-gate')) {
+    import('../scripts/desktop-home').then((m) => m.initDesktopHome());
+  }
+</script>

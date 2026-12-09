@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="360" viewBox="0 0 560 360" fill="none">
+  <!-- Background & Corner Registration Frame (Warm Amber / Gold Theme) -->
+  <rect width="560" height="360" fill="#16120d" />
+  <rect x="18" y="18" width="524" height="324" stroke="#f5a638" stroke-opacity="0.24" stroke-width="1.5" />
+  <g stroke="#f5a638" stroke-width="2">
+    <path d="M18 12v12M12 18h12M542 12v12M536 18h12M18 336v12M12 342h12M542 336v12M536 342h12" />
+  </g>
+
+  <!-- LEFT: Frontend Browser Window with bold </> & UI wireframes -->
+  <g transform="translate(52, 72)">
+    <rect width="196" height="216" fill="#241c13" stroke="#f5a638" stroke-width="3" />
+    <rect width="196" height="26" fill="#f5a638" fill-opacity="0.2" />
+    <circle cx="16" cy="13" r="4" fill="#d85a22" />
+    <circle cx="30" cy="13" r="4" fill="#f5a638" />
+    <circle cx="44" cy="13" r="4" fill="#34d399" />
+
+    <!-- Bold </> Code Symbol -->
+    <g stroke="#f5e8cc" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M68 74L44 96L68 118" />
+      <path d="M128 74L152 96L128 118" />
+      <path d="M108 66L88 126" stroke="#f5a638" />
+    </g>
+
+    <!-- Clean UI Content Bars -->
+    <rect x="24" y="148" width="148" height="14" fill="#f5e8cc" />
+    <rect x="24" y="174" width="96" height="12" fill="#f5a638" />
+    <rect x="130" y="174" width="42" height="12" fill="#d85a22" />
+  </g>
+
+  <!-- CENTER: Bidirectional Sync Arrows (Typed Contracts) -->
+  <g stroke="#34d399" stroke-width="3.5" stroke-linecap="square" stroke-linejoin="miter">
+    <line x1="258" y1="158" x2="300" y2="158" />
+    <path d="M289 148L301 158L289 168" />
+    <line x1="260" y1="202" x2="302" y2="202" stroke="#f5e8cc" />
+    <path d="M271 192L259 202L271 212" stroke="#f5e8cc" />
+  </g>
+
+  <!-- RIGHT: 3-Tier Stacked BFF / API Server Rack -->
+  <g transform="translate(312, 72)">
+    <!-- Tier 1 -->
+    <rect y="0" width="196" height="56" fill="#241c13" stroke="#f5e8cc" stroke-width="3" />
+    <circle cx="24" cy="28" r="6" fill="#34d399" />
+    <rect x="46" y="21" width="94" height="14" fill="#f5e8cc" />
+    <rect x="154" y="21" width="22" height="14" fill="#34d399" />
+
+    <!-- Tier 2 -->
+    <rect y="80" width="196" height="56" fill="#241c13" stroke="#f5a638" stroke-width="3" />
+    <circle cx="24" cy="108" r="6" fill="#f5a638" />
+    <rect x="46" y="101" width="112" height="14" fill="#f5a638" />
+    <rect x="166" y="101" width="10" height="14" fill="#f5e8cc" />
+
+    <!-- Tier 3 -->
+    <rect y="160" width="196" height="56" fill="#241c13" stroke="#d85a22" stroke-width="3" />
+    <circle cx="24" cy="188" r="6" fill="#d85a22" />
+    <rect x="46" y="181" width="82" height="14" fill="#d85a22" />
+    <rect x="140" y="181" width="36" height="14" fill="#f5a638" />
+  </g>
+</svg>
