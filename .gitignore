@@ -29,7 +29,6 @@ AGENTS.md
 # macOS-specific files
 .DS_Store
 
-.wrangler/
 worker-configuration.d.ts
 
 .dev.vars*

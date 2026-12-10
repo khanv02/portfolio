@@ -2,7 +2,7 @@
 
 Interactive retro CRT operating-system portfolio for **Khang Pham** (3rd-year Computer Science student), rebuilt from scratch with Astro, Vanilla Three.js, GSAP, Tailwind CSS v4, and PostHog behavioral analytics.
 
-**Live Demo (Cloudflare Workers):** https://portfolio.phamnguyenphuckhang0710.workers.dev/
+**Live:** [Cloudflare Workers](https://portfolio.phamnguyenphuckhang0710.workers.dev/) — https://portfolio.phamnguyenphuckhang0710.workers.dev/
 
 ## Key Features
 
@@ -19,7 +19,7 @@ Interactive retro CRT operating-system portfolio for **Khang Pham** (3rd-year Co
 
 ## Tech Stack
 
-- **Core**: [Astro](https://astro.build) (static-first output, `@astrojs/check` + TypeScript strict)
+- **Core**: [Astro](https://astro.build) (`@astrojs/check` + TypeScript strict) with `@astrojs/cloudflare` adapter
 - **3D & Shaders**: Vanilla [Three.js](https://threejs.org) + custom 4×4 Bayer CRT dither canvas renderer
 - **Motion & FX**: [GSAP](https://gsap.com) + ScrollTrigger, Web Audio API retro synth, CRT scanline/noise overlays
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com) with 6 switchable CRT themes (`Phosphor`, `Candy`, `Sorbet`, `Lagoon`, `Marshmallow`, `Neon`)
@@ -36,8 +36,9 @@ pnpm install
 cp .env.example .env   # optional: add PUBLIC_POSTHOG_KEY
 pnpm dev               # start local dev server at http://localhost:4321
 pnpm check             # run Astro & TypeScript strict checks
-pnpm build             # build static site to ./dist/
-pnpm preview           # preview production build
+pnpm build             # build to ./dist/ (Cloudflare Workers output)
+pnpm preview           # build + run wrangler dev locally
+pnpm deploy            # build + wrangler deploy to Cloudflare Workers
 ```
 
 ## Customizing Content & Images
