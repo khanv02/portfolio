@@ -2,7 +2,7 @@
 
 Retro CRT operating-system portfolio for **Khang Pham** (3rd-year Computer Science student): Astro + Vanilla Three.js + GSAP + Tailwind CSS v4, with PostHog behavioral analytics.
 
-**Deploy:** [https://portfolio.phamnguyenphuckhang0710.workers.dev/](https://portfolio.phamnguyenphuckhang0710.workers.dev/)
+**Deploy:** [Link](https://portfolio.phamnguyenphuckhang0710.workers.dev/)
 
 ## Key Features
 
