@@ -2,6 +2,9 @@
 dist/
 # generated types
 .astro/
+# cloudflare / wrangler local state
+.wrangler/
+.dev.vars
 
 # dependencies
 node_modules/
@@ -25,3 +28,9 @@ AGENTS.md
 
 # macOS-specific files
 .DS_Store
+
+.wrangler/
+worker-configuration.d.ts
+
+.dev.vars*
+!.dev.vars.example
