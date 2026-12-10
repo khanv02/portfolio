@@ -257,6 +257,10 @@ export function initExperienceTimeline(): void {
   let wheelActive = false;
   let wheelStartIndex = 0;
   let wheelAccum = 0;
+  let dragging = false;
+  // currentX must always mirror the row's real transform, not a tween destination,
+  // otherwise wheel/drag interrupts compute nearest-index from a phantom position.
+  const readRowX = (): number => Number(gsap.getProperty(row, 'x')) || 0;
 
   const getCardCenterX = (idx: number): number => {
     const card = cards[idx];
@@ -377,15 +381,16 @@ export function initExperienceTimeline(): void {
     const branch = card?.dataset.branch || 'main';
 
     const targetX = getCardCenterX(safeIdx);
-    currentX = targetX;
 
     if (reduced) {
       gsap.set(row, { x: targetX });
+      currentX = targetX;
     } else {
       gsap.to(row, {
         x: targetX,
         duration: 0.45,
         ease: 'power3.out',
+        overwrite: 'auto',
       });
     }
 
@@ -401,6 +406,7 @@ export function initExperienceTimeline(): void {
 
   // Wheel horizontal scrub + directional snap so small wheel notches still advance cleanly
   const onWheel = (e: WheelEvent) => {
+    if (dragging) return;
     if (document.querySelector('dialog[open]')) return;
     const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
     if (!delta) return;
@@ -414,7 +420,7 @@ export function initExperienceTimeline(): void {
     wheelAccum += delta;
 
     gsap.killTweensOf(row);
-    currentX = clampTrackX(currentX - delta);
+    currentX = clampTrackX(readRowX() - delta);
     gsap.set(row, { x: currentX });
 
     const liveNearest = findNearestIndex(currentX);
@@ -439,7 +445,6 @@ export function initExperienceTimeline(): void {
   wheelRoot.addEventListener('wheel', onWheel, { passive: false });
 
   // Click-and-drag hold scrub + directional snap on release
-  let dragging = false;
   let dragStartClientX = 0;
   let dragStartRowX = 0;
   let dragStartIndex = 0;
@@ -458,7 +463,8 @@ export function initExperienceTimeline(): void {
     dragging = true;
     suppressClick = false;
     dragStartClientX = e.clientX;
-    dragStartRowX = currentX;
+    dragStartRowX = readRowX();
+    currentX = dragStartRowX;
     dragStartIndex = activeIndex;
     lastDragDx = 0;
     document.body.classList.add('os-cursor-grabbing');
@@ -494,6 +500,10 @@ export function initExperienceTimeline(): void {
       window.setTimeout(() => {
         suppressClick = false;
       }, 0);
+    } else if (Math.abs(readRowX() - getCardCenterX(activeIndex)) > 1) {
+      // Pointerdown killed an in-flight tween / grab without moving: snap back
+      // so the visual position matches activeIndex instead of freezing mid-way.
+      selectCommit(activeIndex, false);
     }
   };
 
